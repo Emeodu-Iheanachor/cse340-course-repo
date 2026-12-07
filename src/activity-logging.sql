@@ -45,10 +45,11 @@ CREATE INDEX IF NOT EXISTS idx_activity_logs_user_id
 
 
 CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at
-    ON activity_logs (created_at DESC);
+    ON activity_logs (
+        created_at DESC,
+        activity_id DESC
+    );
 
 
 CREATE INDEX IF NOT EXISTS idx_activity_logs_action
     ON activity_logs (action);
-
-

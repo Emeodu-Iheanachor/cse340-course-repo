@@ -1,0 +1,231 @@
+<%- include('../partials/header') %>
+
+<main class="container marketplace-container">
+
+    <section class="marketplace-hero">
+
+        <h1>My Service Matches</h1>
+
+        <p>
+            View customer requests matched with your registered services.
+            Accept or decline requests that are relevant to your business.
+        </p>
+
+        <div class="marketplace-actions">
+
+            <a
+                href="/marketplace/my-services"
+                class="btn btn-secondary"
+            >
+                My Services
+            </a>
+
+            <a
+                href="/marketplace"
+                class="btn btn-primary"
+            >
+                Browse Marketplace
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="marketplace-section">
+
+        <div class="section-heading">
+
+            <h2>Assigned Customer Requests</h2>
+
+            <p>
+                Only matches associated with your registered services
+                are displayed here.
+            </p>
+
+        </div>
+
+
+        <% if (matches && matches.length > 0) { %>
+
+            <div class="request-list">
+
+                <% matches.forEach(match => { %>
+
+                    <article class="request-card">
+
+                        <div class="request-card-header">
+
+                            <div>
+
+                                <h3>
+                                    <%= match.request_title %>
+                                </h3>
+
+                                <p>
+                                    Match #<%= match.match_id %>
+                                </p>
+
+                            </div>
+
+                            <span class="status-badge status-<%= match.match_status %>">
+
+                                <%= match.match_status
+                                    .replace(/_/g, ' ')
+                                    .replace(/\b\w/g, char => char.toUpperCase()) %>
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="request-card-body">
+
+                            <p>
+                                <strong>Customer:</strong>
+                                <%= match.customer_name %>
+                            </p>
+
+                            <p>
+                                <strong>Requested Category:</strong>
+                                <%= match.category_name %>
+                            </p>
+
+                            <p>
+                                <strong>Your Matched Service:</strong>
+                                <%= match.service_name %>
+                            </p>
+
+                            <p>
+                                <strong>Customer Location:</strong>
+                                <%= match.customer_location || 'Not specified' %>
+                            </p>
+
+                            <p>
+                                <strong>Request Description:</strong>
+                            </p>
+
+                            <p>
+                                <%= match.request_description %>
+                            </p>
+
+                            <p>
+                                <strong>Matched:</strong>
+                                <%= new Date(match.matched_at).toLocaleString('en-GB', {
+                                    dateStyle: 'medium',
+                                    timeStyle: 'short'
+                                }) %>
+                            </p>
+
+                            <% if (match.responded_at) { %>
+
+                                <p>
+                                    <strong>Responded:</strong>
+                                    <%= new Date(match.responded_at).toLocaleString('en-GB', {
+                                        dateStyle: 'medium',
+                                        timeStyle: 'short'
+                                    }) %>
+                                </p>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <div class="request-card-footer">
+
+                            <% if (
+                                match.match_status === 'pending' ||
+                                match.match_status === 'notified'
+                            ) { %>
+
+                                <div class="marketplace-actions">
+
+                                    <form
+                                        action="/marketplace/matches/<%= match.match_id %>/accept"
+                                        method="POST"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-primary"
+                                        >
+                                            Accept Match
+                                        </button>
+
+                                    </form>
+
+
+                                    <form
+                                        action="/marketplace/matches/<%= match.match_id %>/decline"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to decline this service match?')"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-secondary"
+                                        >
+                                            Decline Match
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            <% } else if (match.match_status === 'accepted') { %>
+
+                                <p>
+                                    You accepted this customer request.
+                                </p>
+
+                            <% } else if (match.match_status === 'declined') { %>
+
+                                <p>
+                                    You declined this customer request.
+                                </p>
+
+                            <% } else { %>
+
+                                <p>
+                                    Current match status:
+                                    <%= match.match_status %>
+                                </p>
+
+                            <% } %>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-state">
+
+                <h3>No Service Matches Yet</h3>
+
+                <p>
+                    You currently have no customer requests matched
+                    with your registered services.
+                </p>
+
+                <a
+                    href="/marketplace/my-services"
+                    class="btn btn-primary"
+                >
+                    Review My Services
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include('../partials/footer') %>

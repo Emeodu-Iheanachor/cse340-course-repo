@@ -1,0 +1,255 @@
+<%- include('../partials/header') %>
+
+<main class="container marketplace-container">
+
+<!-- Page Introduction -->
+<section class="marketplace-hero">
+
+    <h1>My Service Requests</h1>
+
+    <p>
+        View and monitor the service requests you have submitted
+        through the Service Network marketplace.
+    </p>
+
+    <div class="marketplace-actions">
+
+        <a
+            href="/marketplace/request-service"
+            class="btn btn-primary"
+        >
+            Request a Service
+        </a>
+
+        <a
+            href="/marketplace"
+            class="btn btn-secondary"
+        >
+            Browse Marketplace
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Customer Service Requests -->
+<section class="marketplace-section">
+
+    <div class="section-heading">
+
+        <h2>My Submitted Requests</h2>
+
+        <p>
+            Review your submitted requests and their
+            current statuses.
+        </p>
+
+    </div>
+
+
+    <% if (requests && requests.length > 0) { %>
+
+        <div class="request-summary">
+
+            <p>
+                <strong>Total Requests:</strong>
+                <%= requests.length %>
+            </p>
+
+        </div>
+
+
+        <div class="request-list">
+
+            <% requests.forEach(request => { %>
+
+                <article class="request-card">
+
+                    <!-- Request Header -->
+                    <div class="request-card-header">
+
+                        <div>
+
+                            <h3>
+                                <%= request.request_title %>
+                            </h3>
+
+                            <p class="request-reference">
+                                Request #<%= request.request_id %>
+                            </p>
+
+                        </div>
+
+
+                        <!-- Request Status -->
+                        <span class="status-badge status-<%= request.request_status.toLowerCase().replace(/[^a-z0-9-]/g, '-') %>">
+
+                            <%= request.request_status
+                                .replace(/_/g, ' ')
+                                .replace(/\b\w/g, char => char.toUpperCase()) %>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- Request Information -->
+                    <div class="request-card-body">
+
+                        <div class="request-detail">
+
+                            <strong>Service Category:</strong>
+
+                            <span>
+                                <%= request.category_name %>
+                            </span>
+
+                        </div>
+
+
+                        <div class="request-detail">
+
+                            <strong>Service Location:</strong>
+
+                            <span>
+                                <%= request.location || 'Not specified' %>
+                            </span>
+
+                        </div>
+
+
+                        <div class="request-detail">
+
+                            <strong>Date Submitted:</strong>
+
+                            <span>
+                                <%= new Date(request.created_at).toLocaleString('en-GB', {
+                                    dateStyle: 'medium',
+                                    timeStyle: 'short'
+                                }) %>
+                            </span>
+
+                        </div>
+
+
+                        <% if (request.updated_at) { %>
+
+                            <div class="request-detail">
+
+                                <strong>Last Updated:</strong>
+
+                                <span>
+                                    <%= new Date(request.updated_at).toLocaleString('en-GB', {
+                                        dateStyle: 'medium',
+                                        timeStyle: 'short'
+                                    }) %>
+                                </span>
+
+                            </div>
+
+                        <% } %>
+
+
+                        <div class="request-description">
+
+                            <strong>Request Description:</strong>
+
+                            <p>
+                                <%= request.request_description %>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Request Footer -->
+                    <div class="request-card-footer">
+
+                        <span class="request-status-note">
+
+                            <% if (request.request_status === 'open') { %>
+
+                                Your request has been submitted
+                                and is awaiting further processing.
+
+                            <% } else if (request.request_status === 'matched') { %>
+
+                                Providers have been matched with your request.
+                                You can review their responses and available
+                                verified contact information.
+
+                            <% } else if (request.request_status === 'in_progress') { %>
+
+                                Your service request is currently
+                                being processed.
+
+                            <% } else if (request.request_status === 'completed') { %>
+
+                                Your service request has been completed.
+
+                            <% } else if (request.request_status === 'cancelled') { %>
+
+                                This service request has been cancelled.
+
+                            <% } else { %>
+
+                                Check your request status for
+                                the latest information.
+
+                            <% } %>
+
+                        </span>
+
+
+                        <!-- View Provider Matches -->
+                        <div class="marketplace-actions">
+
+                            <a
+                                href="/marketplace/my-requests/<%= request.request_id %>/matches"
+                                class="btn btn-primary"
+                            >
+                                View Provider Matches
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            <% }) %>
+
+        </div>
+
+
+    <% } else { %>
+
+        <!-- Empty State -->
+        <div class="empty-state">
+
+            <h3>You Have Not Submitted Any Requests Yet</h3>
+
+            <p>
+                You have not submitted a service request.
+                Browse our marketplace and find the services
+                you need.
+            </p>
+
+            <a
+                href="/marketplace/request-service"
+                class="btn btn-primary"
+            >
+                Submit Your First Request
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+</main>
+
+<%- include('../partials/footer') %>

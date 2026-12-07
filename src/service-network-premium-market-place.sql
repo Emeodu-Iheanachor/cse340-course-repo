@@ -1,7 +1,7 @@
 /*
 ===============================================================================
 SERVICE NETWORK - PREMIUM MARKETPLACE DATABASE MIGRATION
-Version: 1.1 | PostgreSQL | Reviewed migration
+Version: 1.1 | PostgreSQL | Reviewed migration service-network-premium-market-pl
 
 Adds marketplace tables to the existing Service Network database.
 Preserves existing users, roles, organization, service_project, category,
@@ -774,3 +774,361 @@ CHECK (
 
 COMMIT;
 
+
+
+DROP INDEX IF EXISTS idx_activity_logs_created_at;
+
+-- ============================================================
+-- SERVICE NETWORK
+-- ACTIVITY LOGGING SYSTEM
+-- POSTGRESQL DATABASE SETUP
+-- ============================================================
+
+
+-- ============================================================
+-- 1. CREATE ACTIVITY LOGS TABLE
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS activity_logs (
+
+    activity_id BIGSERIAL PRIMARY KEY,
+
+    user_id INTEGER,
+
+    action VARCHAR(100) NOT NULL,
+
+    description TEXT,
+
+    ip_address VARCHAR(45),
+
+    user_agent TEXT,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_activity_logs_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT chk_activity_logs_action
+        CHECK (LENGTH(TRIM(action)) > 0)
+
+);
+
+
+-- ============================================================
+-- 2. CREATE ACTIVITY LOGGING INDEXES
+-- ============================================================
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_user_id
+    ON activity_logs (user_id);
+
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at
+    ON activity_logs (
+        created_at DESC,
+        activity_id DESC
+    );
+
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_action
+    ON activity_logs (action);
+
+
+
+
+
+--another matching migration--
+
+/* ============================================================
+   SERVICE NETWORK MARKETPLACE
+   CATEGORY KEYWORDS AND PROVIDER SELECTION
+   DATABASE MIGRATION
+============================================================ */
+
+BEGIN;
+
+
+/* ============================================================
+   1. CATEGORY-SPECIFIC SERVICE OPTIONS
+============================================================ */
+
+CREATE TABLE IF NOT EXISTS public.service_category_keywords (
+
+    keyword_id BIGSERIAL PRIMARY KEY,
+
+    service_category_id INTEGER NOT NULL,
+
+    keyword_name VARCHAR(150) NOT NULL,
+
+    display_order INTEGER NOT NULL DEFAULT 0,
+
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_category_keywords_category
+        FOREIGN KEY (service_category_id)
+        REFERENCES public.service_categories(service_category_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT uq_category_keyword
+        UNIQUE (service_category_id, keyword_id),
+
+    CONSTRAINT chk_category_keyword_name
+        CHECK (LENGTH(BTRIM(keyword_name)) > 0),
+
+    CONSTRAINT chk_category_keyword_order
+        CHECK (display_order >= 0)
+
+);
+
+
+/* Prevent duplicate option names within the same category. */
+
+CREATE UNIQUE INDEX IF NOT EXISTS
+    idx_category_keywords_unique_name
+ON public.service_category_keywords (
+    service_category_id,
+    LOWER(BTRIM(keyword_name))
+);
+
+
+/* Improve category option retrieval. */
+
+CREATE INDEX IF NOT EXISTS
+    idx_category_keywords_active
+ON public.service_category_keywords (
+    service_category_id,
+    display_order,
+    keyword_name
+)
+WHERE is_active = TRUE;
+
+
+/* ============================================================
+   2. PROVIDER SELECTED SERVICE OPTIONS
+============================================================ */
+
+/*
+   The composite unique index ensures that a provider service
+   can only reference keywords belonging to its own category.
+*/
+
+CREATE UNIQUE INDEX IF NOT EXISTS
+    idx_user_services_category_pair
+ON public.user_services (
+    user_service_id,
+    service_category_id
+);
+
+
+CREATE TABLE IF NOT EXISTS public.user_service_keywords (
+
+    user_service_id INTEGER NOT NULL,
+
+    service_category_id INTEGER NOT NULL,
+
+    keyword_id BIGINT NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (
+        user_service_id,
+        keyword_id
+    ),
+
+    CONSTRAINT fk_user_service_keyword_service
+        FOREIGN KEY (
+            user_service_id,
+            service_category_id
+        )
+        REFERENCES public.user_services (
+            user_service_id,
+            service_category_id
+        )
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_user_service_keyword_option
+        FOREIGN KEY (
+            service_category_id,
+            keyword_id
+        )
+        REFERENCES public.service_category_keywords (
+            service_category_id,
+            keyword_id
+        )
+        ON DELETE RESTRICT
+
+);
+
+
+CREATE INDEX IF NOT EXISTS
+    idx_user_service_keywords_keyword
+ON public.user_service_keywords (
+    keyword_id,
+    user_service_id
+);
+
+
+/* ============================================================
+   3. CUSTOMER SELECTED SERVICE OPTIONS
+============================================================ */
+
+CREATE UNIQUE INDEX IF NOT EXISTS
+    idx_service_requests_category_pair
+ON public.service_requests (
+    request_id,
+    service_category_id
+);
+
+
+CREATE TABLE IF NOT EXISTS public.service_request_keywords (
+
+    request_id INTEGER NOT NULL,
+
+    service_category_id INTEGER NOT NULL,
+
+    keyword_id BIGINT NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (
+        request_id,
+        keyword_id
+    ),
+
+    CONSTRAINT fk_request_keyword_request
+        FOREIGN KEY (
+            request_id,
+            service_category_id
+        )
+        REFERENCES public.service_requests (
+            request_id,
+            service_category_id
+        )
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_request_keyword_option
+        FOREIGN KEY (
+            service_category_id,
+            keyword_id
+        )
+        REFERENCES public.service_category_keywords (
+            service_category_id,
+            keyword_id
+        )
+        ON DELETE RESTRICT
+
+);
+
+
+CREATE INDEX IF NOT EXISTS
+    idx_service_request_keywords_keyword
+ON public.service_request_keywords (
+    keyword_id,
+    request_id
+);
+
+
+/* ============================================================
+   4. CUSTOMER PREFERRED PROVIDER SERVICES
+============================================================ */
+
+/*
+   Customers may select particular approved provider services
+   when preparing a request.
+
+   These selections do not replace normal marketplace matching.
+*/
+
+CREATE TABLE IF NOT EXISTS public.service_request_preferred_services (
+
+    request_id INTEGER NOT NULL,
+
+    service_category_id INTEGER NOT NULL,
+
+    user_service_id INTEGER NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (
+        request_id,
+        user_service_id
+    ),
+
+    CONSTRAINT fk_preferred_service_request
+        FOREIGN KEY (
+            request_id,
+            service_category_id
+        )
+        REFERENCES public.service_requests (
+            request_id,
+            service_category_id
+        )
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_preferred_provider_service
+        FOREIGN KEY (
+            user_service_id,
+            service_category_id
+        )
+        REFERENCES public.user_services (
+            user_service_id,
+            service_category_id
+        )
+        ON DELETE CASCADE
+
+);
+
+
+CREATE INDEX IF NOT EXISTS
+    idx_preferred_services_provider
+ON public.service_request_preferred_services (
+    user_service_id,
+    request_id
+);
+
+
+/* ============================================================
+   5. VERIFY DATABASE STRUCTURES
+============================================================ */
+
+DO $$
+DECLARE
+    expected_tables TEXT[] := ARRAY[
+        'service_category_keywords',
+        'user_service_keywords',
+        'service_request_keywords',
+        'service_request_preferred_services'
+    ];
+
+    current_table TEXT;
+
+BEGIN
+    FOREACH current_table IN ARRAY expected_tables
+    LOOP
+        IF NOT EXISTS (
+            SELECT 1
+            FROM information_schema.tables AS t
+            WHERE t.table_schema = 'public'
+              AND t.table_name = current_table
+        ) THEN
+            RAISE EXCEPTION
+                'Migration verification failed: table % is missing.',
+                current_table;
+        END IF;
+    END LOOP;
+
+    RAISE NOTICE
+        'SUCCESS: All four marketplace keyword and provider-selection tables exist.';
+END $$;
+
+
+
+COMMIT;
+
+
+/* ============================================================
+   END OF MIGRATION
+============================================================ */

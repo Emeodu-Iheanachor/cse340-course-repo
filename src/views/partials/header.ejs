@@ -1,215 +1,342 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<title><%= title %> | Service Network</title>
 
-    <title><%= title %> | Service Network</title>
+<!-- Favicon -->
+<link
+    rel="icon"
+    href="/favicon.ico"
+    type="image/x-icon"
+>
 
-    <!-- Favicon -->
-    <link
-        rel="icon"
-        href="/favicon.ico"
-        type="image/x-icon"
-    >
-
-    <!-- Main Stylesheet -->
-    <link
-        rel="stylesheet"
-        href="/css/main.css"
-    >
+<!-- Main Stylesheet -->
+<link
+    rel="stylesheet"
+    href="/css/main.css"
+>
 </head>
 
 <body>
 
 <header class="site-header">
     <div class="header-inner">
+    <!-- Site Branding -->
 
-        <!-- Site Branding -->
+    <a
+        href="/"
+        class="site-brand"
+        aria-label="Service Network home"
+    >
+
+        <img
+            src="/images/cse340-service-network.png"
+            alt="CSE 340 Service Network logo"
+            class="site-logo"
+        >
+
+        <span class="site-title">
+            Service Network
+        </span>
+
+    </a>
+
+
+    <!-- Mobile Navigation Toggle -->
+
+    <button
+        class="nav-toggle"
+        type="button"
+        aria-controls="site-navigation"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+    >
+        ☰
+    </button>
+
+
+    <!-- Main Navigation -->
+
+    <nav
+        id="site-navigation"
+        class="site-navigation"
+        aria-label="Main navigation"
+    >
+
+        <!-- Home -->
+
         <a
             href="/"
-            class="site-brand"
-            aria-label="Service Network home"
+            class="<%= currentPath === '/' ? 'active' : '' %>"
+            <% if (currentPath === '/') { %>aria-current="page"<% } %>
         >
-            <img
-                src="/images/cse340-service-network.png"
-                alt="CSE 340 Service Network logo"
-                class="site-logo"
-            >
-
-            <span class="site-title">
-                Service Network
-            </span>
+            Home
         </a>
 
-        <!-- Mobile Navigation Toggle -->
-        <button
-            class="nav-toggle"
-            type="button"
-            aria-controls="site-navigation"
-            aria-expanded="false"
-            aria-label="Open navigation menu"
+
+        <!-- About Service Network -->
+
+        <a
+            href="/about"
+            class="<%= currentPath === '/about' ? 'active' : '' %>"
+            <% if (currentPath === '/about') { %>aria-current="page"<% } %>
         >
-            ☰
-        </button>
+            About
+        </a>
 
-        <!-- Main Navigation -->
-        <nav
-            id="site-navigation"
-            class="site-navigation"
-            aria-label="Main navigation"
+
+        <!-- Partner Organizations -->
+
+        <a
+            href="/organizations"
+            class="<%= currentPath.startsWith('/organization') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/organization')) { %>aria-current="page"<% } %>
         >
+            Our Partner Organizations
+        </a>
 
-            <!-- Home -->
+
+        <!-- Service Projects -->
+
+        <a
+            href="/projects"
+            class="<%= currentPath.startsWith('/project') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/project')) { %>aria-current="page"<% } %>
+        >
+            Service Projects
+        </a>
+
+
+        <!-- Service Project Categories -->
+
+        <a
+            href="/categories"
+            class="<%= currentPath.startsWith('/categor') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/categor')) { %>aria-current="page"<% } %>
+        >
+            Service Project Categories
+        </a>
+
+
+        <!-- Public Service Network Marketplace -->
+
+        <a
+            href="/marketplace"
+            class="<%= (currentPath === '/marketplace' || currentPath.startsWith('/marketplace/categories')) ? 'active' : '' %>"
+            <% if (currentPath === '/marketplace' || currentPath.startsWith('/marketplace/categories')) { %>aria-current="page"<% } %>
+        >
+            Service Marketplace
+        </a>
+
+
+        <!-- Authentication Navigation -->
+
+        <% if (isLoggedIn && user) { %>
+
+
+            <!-- User Dashboard -->
+
             <a
-                href="/"
-                class="<%= currentPath === '/' ? 'active' : '' %>"
-                <% if (currentPath === '/') { %>aria-current="page"<% } %>
+                href="/dashboard"
+                class="<%= currentPath.startsWith('/dashboard') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/dashboard')) { %>aria-current="page"<% } %>
             >
-                Home
+                My Dashboard
             </a>
 
-            <!-- Partner Organizations -->
+
+            <!-- Customer Service Requests -->
+
             <a
-                href="/organizations"
-                class="<%= currentPath.startsWith('/organization') ? 'active' : '' %>"
-                <% if (currentPath.startsWith('/organization')) { %>aria-current="page"<% } %>
+                href="/marketplace/request-service"
+                class="<%= currentPath === '/marketplace/request-service' ? 'active' : '' %>"
+                <% if (currentPath === '/marketplace/request-service') { %>aria-current="page"<% } %>
             >
-                Our Partner Organizations
+                Request a Service
             </a>
 
-            <!-- Service Projects -->
+
+            <!-- Customer Service Request History -->
+
             <a
-                href="/projects"
-                class="<%= currentPath.startsWith('/project') ? 'active' : '' %>"
-                <% if (currentPath.startsWith('/project')) { %>aria-current="page"<% } %>
+                href="/marketplace/my-requests"
+                class="<%= currentPath === '/marketplace/my-requests' ? 'active' : '' %>"
+                <% if (currentPath === '/marketplace/my-requests') { %>aria-current="page"<% } %>
             >
-                Service Projects
+                My Service Requests
             </a>
 
-            <!-- Service Project Categories -->
+
+            <!-- Service Provider Registration -->
+
             <a
-                href="/categories"
-                class="<%= currentPath.startsWith('/categor') ? 'active' : '' %>"
-                <% if (currentPath.startsWith('/categor')) { %>aria-current="page"<% } %>
+                href="/marketplace/register-service"
+                class="<%= currentPath === '/marketplace/register-service' ? 'active' : '' %>"
+                <% if (currentPath === '/marketplace/register-service') { %>aria-current="page"<% } %>
             >
-                Service Project Categories
+                Become a Service Provider
             </a>
 
-            <!-- Authentication Navigation -->
-            <% if (isLoggedIn && user) { %>
+            <!-- Provider's Registered Services -->
 
-                <!-- User Dashboard -->
+            <a
+                href="/marketplace/my-services"
+                class="<%= currentPath.startsWith('/marketplace/my-services') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/marketplace/my-services')) { %>aria-current="page"<% } %>
+            >
+                My Registered Services
+            </a>
+
+            <!-- Provider Service Matches -->
+
+            <a
+                 href="/marketplace/my-matches"
+                 class="<%= currentPath.startsWith('/marketplace/my-matches') ? 'active' : '' %>"
+                 <% if (currentPath.startsWith('/marketplace/my-matches')) { %>aria-current="page"<% } %>
+            >
+                 My Service Matches
+            </a>
+
+
+            <!-- User Contact Methods -->
+
+            <a
+                href="/marketplace/contact-methods"
+                class="<%= currentPath.startsWith('/marketplace/contact-methods') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/marketplace/contact-methods')) { %>aria-current="page"<% } %>
+            >
+                My Contact Methods
+            </a>
+
+
+            <!-- Administrator-Only Navigation -->
+
+            <% if (isAdmin) { %>
+
+
+                <!-- Manage Users -->
+
                 <a
-                    href="/dashboard"
-                    class="<%= currentPath.startsWith('/dashboard') ? 'active' : '' %>"
-                    <% if (currentPath.startsWith('/dashboard')) { %>aria-current="page"<% } %>
+                    href="/users"
+                    class="<%= currentPath.startsWith('/users') ? 'active' : '' %>"
+                    <% if (currentPath.startsWith('/users')) { %>aria-current="page"<% } %>
                 >
-                    My Dashboard
+                    Manage Users
                 </a>
-             <!-- Administrator-Only Navigation -->
-                <% if (isAdmin) { %>
-
-                    <!-- Manage Users -->
-                    <a
-                        href="/users"
-                        class="<%= currentPath.startsWith('/users') ? 'active' : '' %>"
-                        <% if (currentPath.startsWith('/users')) { %>aria-current="page"<% } %>
-                    >
-                        Manage Users
-                    </a>
-
-                    <!-- Activity History -->
-                    <a
-                        href="/activity-logs"
-                        class="<%= currentPath.startsWith('/activity-logs') ? 'active' : '' %>"
-                        <% if (currentPath.startsWith('/activity-logs')) { %>aria-current="page"<% } %>
-                    >
-                        Activity History
-                    </a>
-
-                    <!-- Marketplace Service Approvals -->
-                    <a
-                        href="/marketplace/admin/services"
-                        class="<%= currentPath.startsWith('/marketplace/admin') ? 'active' : '' %>"
-                        <% if (currentPath.startsWith('/marketplace/admin')) { %>aria-current="page"<% } %>
-                    >
-                        Marketplace Approvals
-                    </a>
-
-                <% } %>
 
 
-                <!-- Logged-in User -->
-                <span class="nav-user">
-                    <%= user.name %>
-                </span>
+                <!-- Activity History -->
 
-                <!-- Logout -->
-                <form
-                    action="/logout"
-                    method="POST"
-                    class="logout-form"
-                >
-                    <button
-                        type="submit"
-                        class="nav-link-button"
-                    >
-                        Logout
-                    </button>
-                </form>
-
-            <% } else { %>
-
-                <!-- Login -->
                 <a
-                    href="/login"
-                    class="<%= currentPath.startsWith('/login') ? 'active' : '' %>"
-                    <% if (currentPath.startsWith('/login')) { %>aria-current="page"<% } %>
+                    href="/activity-logs"
+                    class="<%= currentPath.startsWith('/activity-logs') ? 'active' : '' %>"
+                    <% if (currentPath.startsWith('/activity-logs')) { %>aria-current="page"<% } %>
                 >
-                    Login
+                    Activity History
                 </a>
 
-                <!-- Register -->
+
+                <!-- Marketplace Service Approvals -->
+
                 <a
-                    href="/register"
-                    class="<%= currentPath.startsWith('/register') ? 'active' : '' %>"
-                    <% if (currentPath.startsWith('/register')) { %>aria-current="page"<% } %>
+                    href="/marketplace/admin/services"
+                    class="<%= currentPath.startsWith('/marketplace/admin') ? 'active' : '' %>"
+                    <% if (currentPath.startsWith('/marketplace/admin')) { %>aria-current="page"<% } %>
                 >
-                    Register
+                    Marketplace Approvals
                 </a>
+
 
             <% } %>
 
-        </nav>
-    </div>
-</header>
 
-<!-- Flash Messages -->
-<% if (typeof flash === 'function') { %>
+            <!-- Logged-in User -->
 
-    <% const messages = flash(); %>
+            <span class="nav-user">
+                <%= user.name %>
+            </span>
 
-    <% Object.keys(messages).forEach(type => { %>
 
-        <% if (Array.isArray(messages[type]) && messages[type].length > 0) { %>
+            <!-- Logout -->
 
-            <div
-                class="alert <%= type %>"
-                role="alert"
+            <form
+                action="/logout"
+                method="POST"
+                class="logout-form"
             >
-                <% messages[type].forEach(msg => { %>
-                    <p><%= msg %></p>
-                <% }); %>
-            </div>
+
+                <button
+                    type="submit"
+                    class="nav-link-button"
+                >
+                    Logout
+                </button>
+
+            </form>
+
+
+        <% } else { %>
+
+
+            <!-- Login -->
+
+            <a
+                href="/login"
+                class="<%= currentPath.startsWith('/login') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/login')) { %>aria-current="page"<% } %>
+            >
+                Login
+            </a>
+
+
+            <!-- Register -->
+
+            <a
+                href="/register"
+                class="<%= currentPath.startsWith('/register') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/register')) { %>aria-current="page"<% } %>
+            >
+                Register
+            </a>
+
 
         <% } %>
 
-    <% }); %>
+    </nav>
 
+</div>
+</header>
+
+<!-- Flash Messages -->
+
+<% if (typeof flash === 'function') { %>
+<% const messages = flash(); %>
+<% Object.keys(messages).forEach(type => { %>
+
+    <% if (Array.isArray(messages[type]) && messages[type].length > 0) { %>
+
+        <div
+            class="alert <%= type %>"
+            role="alert"
+        >
+
+            <% messages[type].forEach(msg => { %>
+
+                <p><%= msg %></p>
+
+            <% }); %>
+
+        </div>
+
+    <% } %>
+
+<% }); %>
 <% } %>

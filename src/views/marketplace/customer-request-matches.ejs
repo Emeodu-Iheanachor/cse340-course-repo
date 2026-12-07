@@ -1,0 +1,255 @@
+<%- include('../partials/header') %>
+
+<main class="container marketplace-container">
+
+    <section class="marketplace-hero">
+
+        <h1>Service Request Matches</h1>
+
+        <p>
+            View providers matched with your service request
+            and monitor their responses.
+        </p>
+
+        <div class="marketplace-actions">
+
+            <a
+                href="/marketplace/my-requests"
+                class="btn btn-secondary"
+            >
+                My Service Requests
+            </a>
+
+            <a
+                href="/marketplace"
+                class="btn btn-primary"
+            >
+                Browse Marketplace
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="marketplace-section">
+
+        <div class="request-card">
+
+            <h2>
+                <%= request.request_title %>
+            </h2>
+
+            <p>
+                <strong>Request ID:</strong>
+                #<%= request.request_id %>
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                <%= request.category_name %>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <%= request.location || 'Not specified' %>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status-badge status-<%= request.request_status %>">
+                    <%= request.request_status.toUpperCase() %>
+                </span>
+            </p>
+
+        </div>
+
+
+        <div class="section-heading">
+
+            <h2>Matched Service Providers</h2>
+
+            <p>
+                Provider contact information is available only
+                after the provider accepts your request and only
+                when the contact method is verified.
+            </p>
+
+        </div>
+
+
+        <% if (matches && matches.length > 0) { %>
+
+            <div class="service-list">
+
+                <% matches.forEach(match => { %>
+
+                    <article class="service-card">
+
+                        <div class="request-card-header">
+
+                            <h3>
+                                <%= match.service_name %>
+                            </h3>
+
+                            <span class="status-badge status-<%= match.match_status %>">
+                                <%= match.match_status.toUpperCase() %>
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            <strong>Provider:</strong>
+                            <%= match.provider_name %>
+                        </p>
+
+                        <p>
+                            <strong>Service:</strong>
+                            <%= match.service_description || 'No additional description.' %>
+                        </p>
+
+                        <p>
+                            <strong>Provider Location:</strong>
+                            <%= match.provider_location || 'Not specified' %>
+                        </p>
+
+                        <p>
+                            <strong>Service Area:</strong>
+                            <%= match.service_area || 'Not specified' %>
+                        </p>
+
+                        <p>
+                            <strong>Date Matched:</strong>
+                            <%= new Date(match.matched_at).toLocaleString('en-GB', {
+                                dateStyle: 'medium',
+                                timeStyle: 'short'
+                            }) %>
+                        </p>
+
+
+                        <% if (match.match_status === 'pending' || match.match_status === 'notified') { %>
+
+                            <div class="request-card-footer">
+
+                                <p>
+                                    This provider has not yet responded
+                                    to your request.
+                                </p>
+
+                                <p>
+                                    Contact information will become
+                                    available if the provider accepts
+                                    your request and has a verified
+                                    contact method.
+                                </p>
+
+                            </div>
+
+
+                        <% } else if (match.match_status === 'declined') { %>
+
+                            <div class="request-card-footer">
+
+                                <p>
+                                    This provider declined the service request.
+                                </p>
+
+                            </div>
+
+
+                        <% } else if (match.match_status === 'accepted') { %>
+
+                            <div class="request-card-footer">
+
+                                <h4>Provider Contact Information</h4>
+
+                                <% if (
+                                    match.verified_contacts &&
+                                    match.verified_contacts.length > 0
+                                ) { %>
+
+                                    <div class="verified-contacts">
+
+                                        <% match.verified_contacts.forEach(contact => { %>
+
+                                            <p>
+
+                                                <strong>
+                                                    <%= contact.contact_type === 'email'
+                                                        ? 'Verified Email'
+                                                        : 'Verified Mobile' %>:
+                                                </strong>
+
+                                                <a href="<%= contact.contact_type === 'email'
+                                                    ? 'mailto:' + contact.contact_value
+                                                    : 'tel:' + contact.contact_value %>">
+
+                                                    <%= contact.contact_value %>
+
+                                                </a>
+
+                                                <% if (contact.is_primary) { %>
+                                                    <span class="status-badge status-approved">
+                                                        Primary
+                                                    </span>
+                                                <% } %>
+
+                                            </p>
+
+                                        <% }) %>
+
+                                    </div>
+
+                                <% } else { %>
+
+                                    <p>
+                                        This provider has accepted your request,
+                                        but has not registered a verified
+                                        contact method yet.
+                                    </p>
+
+                                <% } %>
+
+                            </div>
+
+
+                        <% } else { %>
+
+                            <div class="request-card-footer">
+
+                                <p>
+                                    Current match status:
+                                    <%= match.match_status %>
+                                </p>
+
+                            </div>
+
+                        <% } %>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-state">
+
+                <h3>No Providers Matched Yet</h3>
+
+                <p>
+                    Your service request currently has no matched providers.
+                    Please check again later.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include('../partials/footer') %>

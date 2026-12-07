@@ -1,0 +1,250 @@
+<%- include('../partials/header') %>
+
+<main class="marketplace-container">
+
+    <section class="marketplace-section">
+
+        <h1>My Contact Methods</h1>
+
+        <p>
+            Manage the email addresses and mobile numbers associated
+            with your Service Network account.
+        </p>
+
+        <p>
+            Your contact information can help customers and service
+            providers communicate with you when necessary.
+        </p>
+
+        <div class="marketplace-actions">
+
+            <a
+                href="/marketplace/contact-methods/new"
+                class="btn btn-primary"
+            >
+                Add Contact Method
+            </a>
+
+            <a
+                href="/marketplace"
+                class="btn btn-secondary"
+            >
+                Back to Marketplace
+            </a>
+
+        </div>
+
+
+        <% if (contactMethods.length === 0) { %>
+
+            <div class="empty-state">
+
+                <h2>No Contact Methods Added</h2>
+
+                <p>
+                    You have not added any additional contact methods.
+                    Add an email address or mobile number to manage
+                    your contact information.
+                </p>
+
+                <a
+                    href="/marketplace/contact-methods/new"
+                    class="btn btn-primary"
+                >
+                    Add Your First Contact
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="service-list">
+
+                <% contactMethods.forEach(contact => { %>
+
+                    <article class="service-card">
+
+                        <h2>
+                            <%= contact.contact_type === 'email'
+                                ? 'Email Address'
+                                : 'Mobile Number' %>
+                        </h2>
+
+                        <p>
+                            <strong>Contact:</strong>
+                            <%= contact.contact_value %>
+                        </p>
+
+
+                        <!-- PRIMARY CONTACT STATUS -->
+
+                        <p>
+                            <strong>Primary Status:</strong>
+
+                            <% if (contact.is_primary) { %>
+
+                                <span class="status-badge status-approved">
+                                    PRIMARY
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="status-badge">
+                                    SECONDARY
+                                </span>
+
+                            <% } %>
+
+                        </p>
+
+
+                        <!-- CONTACT VERIFICATION STATUS -->
+
+                        <div class="contact-verification">
+
+                            <p>
+                                <strong>Verification:</strong>
+
+                                <% if (contact.is_verified) { %>
+
+                                    <span class="status-badge status-approved">
+                                        VERIFIED
+                                    </span>
+
+                                <% } else { %>
+
+                                    <span class="status-badge status-pending">
+                                        NOT VERIFIED
+                                    </span>
+
+                                <% } %>
+
+                            </p>
+
+
+                            <% if (contact.is_verified) { %>
+
+                                <% if (contact.verified_at) { %>
+
+                                    <p class="contact-verification-date">
+
+                                        <strong>Verified:</strong>
+
+                                        <%= new Date(
+                                            contact.verified_at
+                                        ).toLocaleDateString() %>
+
+                                    </p>
+
+                                <% } %>
+
+                            <% } else { %>
+
+                                <% if (contact.contact_type === 'email') { %>
+
+                                    <form
+                                        action="/marketplace/contact-methods/<%= contact.contact_method_id %>/verify"
+                                        method="POST"
+                                        class="contact-verification-form"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-primary"
+                                        >
+                                            Verify Email
+                                        </button>
+
+                                    </form>
+
+                                    <p class="contact-verification-note">
+                                        Verify this email address to confirm
+                                        that you can access it.
+                                    </p>
+
+                                <% } else { %>
+
+                                    <p class="contact-verification-note">
+                                        Mobile number verification will be
+                                        available in a future update.
+                                    </p>
+
+                                <% } %>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <!-- CONTACT CREATION DATE -->
+
+                        <p>
+                            <strong>Added:</strong>
+
+                            <%= new Date(
+                                contact.created_at
+                            ).toLocaleDateString() %>
+                        </p>
+
+
+                        <!-- CONTACT MANAGEMENT ACTIONS -->
+
+                        <div class="marketplace-actions">
+
+                            <a
+                                href="/marketplace/contact-methods/<%= contact.contact_method_id %>/edit"
+                                class="btn btn-secondary"
+                            >
+                                Edit
+                            </a>
+
+
+                            <% if (!contact.is_primary) { %>
+
+                                <form
+                                    action="/marketplace/contact-methods/<%= contact.contact_method_id %>/primary"
+                                    method="POST"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary"
+                                    >
+                                        Set as Primary
+                                    </button>
+
+                                </form>
+
+                            <% } %>
+
+
+                            <form
+                                action="/marketplace/contact-methods/<%= contact.contact_method_id %>/delete"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this contact method?');"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-secondary"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include('../partials/footer') %>

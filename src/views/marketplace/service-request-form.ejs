@@ -1,0 +1,849 @@
+<%- include('../partials/header') %>
+
+<main class="container marketplace-container">
+
+    <!-- Page Introduction -->
+    <section class="marketplace-hero">
+
+        <h1>Request a Service</h1>
+
+        <p>
+            Find the help you need by submitting a service request.
+            Our marketplace connects customers with service providers
+            who can assist with their needs.
+        </p>
+
+        <div class="marketplace-actions">
+
+            <a href="/marketplace"
+               class="btn btn-secondary">
+                Browse Categories
+            </a>
+
+            <a href="/marketplace/my-requests"
+               class="btn btn-primary">
+                My Service Requests
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Service Request Form -->
+    <section class="marketplace-section">
+
+        <div class="section-heading">
+
+            <h2>Submit a Service Request</h2>
+
+            <p>
+                Complete the form below to tell service providers
+                what assistance you need.
+            </p>
+
+        </div>
+
+
+        <% if (categories && categories.length > 0) { %>
+
+            <form
+                action="/marketplace/request-service"
+                method="POST"
+                class="marketplace-form"
+            >
+
+                <!-- Service Category -->
+                <div class="form-group">
+
+                    <label for="service_category_id">
+                        Service Category
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        id="service_category_id"
+                        name="service_category_id"
+                        required
+                    >
+
+                        <option value="">
+                            Select a service category
+                        </option>
+
+                        <% categories.forEach(category => { %>
+
+                            <option value="<%= category.service_category_id %>">
+
+                                <%= category.category_name %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                    <small>
+                        Choose the category that best describes
+                        the service you require.
+                    </small>
+
+                </div>
+
+
+                <!-- Category-Specific Service Options -->
+                <div
+                    class="form-group"
+                    id="request-options-group"
+                    hidden
+                >
+
+                    <h3>Specific Services Needed</h3>
+
+                    <p>
+                        Select the specific services you require.
+                        You may select more than one.
+                    </p>
+
+                    <label for="request-options-search">
+                        Search Service Options
+                    </label>
+
+                    <input
+                        type="search"
+                        id="request-options-search"
+                        placeholder="Search available service options..."
+                        autocomplete="off"
+                    >
+
+                    <div
+                        id="request-options-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Select a category to load its service options.
+                    </div>
+
+                    <div
+                        id="request-options-list"
+                        aria-label="Available service options"
+                    ></div>
+
+                    <small>
+                        Selecting specific options helps providers
+                        understand exactly what you need.
+                    </small>
+
+                </div>
+
+
+                <!-- Preferred Provider Services -->
+                <div
+                    class="form-group"
+                    id="preferred-providers-group"
+                    hidden
+                >
+
+                    <h3>Preferred Service Providers</h3>
+
+                    <p>
+                        Browse approved providers offering services
+                        under your selected category.
+                    </p>
+
+                    <label for="providers-search">
+                        Search Provider Services
+                    </label>
+
+                    <input
+                        type="search"
+                        id="providers-search"
+                        placeholder="Search provider services..."
+                        autocomplete="off"
+                    >
+
+                    <div
+                        id="providers-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Select a category to find available providers.
+                    </div>
+
+                    <div
+                        id="providers-list"
+                        aria-label="Approved provider services"
+                    ></div>
+
+                    <div class="form-notice">
+
+                        <p>
+                            <strong>Important:</strong>
+                            Selecting preferred providers is optional.
+                            If you do not select any provider, the
+                            marketplace's normal matching process
+                            will find eligible providers for your request.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Request Title -->
+                <div class="form-group">
+
+                    <label for="request_title">
+                        Request Title
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="request_title"
+                        name="request_title"
+                        minlength="5"
+                        maxlength="150"
+                        placeholder="Example: I need residential cleaning services"
+                        required
+                    >
+
+                    <small>
+                        Provide a short and descriptive title
+                        for your request (5–150 characters).
+                    </small>
+
+                </div>
+
+
+                <!-- Request Description -->
+                <div class="form-group">
+
+                    <label for="request_description">
+                        Describe the Service You Need
+                        <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="request_description"
+                        name="request_description"
+                        rows="7"
+                        minlength="20"
+                        maxlength="5000"
+                        placeholder="Explain the service you need, your expectations, and any important details..."
+                        required
+                    ></textarea>
+
+                    <small>
+                        Provide sufficient information to help
+                        service providers understand your requirements
+                        (20–5000 characters).
+                    </small>
+
+                </div>
+
+
+                <!-- Service Location -->
+                <div class="form-group">
+
+                    <label for="location">
+                        Service Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        maxlength="200"
+                        placeholder="Enter your preferred service location"
+                    >
+
+                    <small>
+                        Optional. Specify where you would like
+                        the service to be provided.
+                    </small>
+
+                </div>
+
+
+                <!-- Submission Information -->
+                <div class="form-notice">
+
+                    <h3>Before You Submit</h3>
+
+                    <ul>
+
+                        <li>
+                            Ensure that your service request
+                            contains accurate information.
+                        </li>
+
+                        <li>
+                            Your request will initially receive
+                            an Open status.
+                        </li>
+
+                        <li>
+                            Your request will be associated with
+                            your authenticated customer account.
+                        </li>
+
+                        <li>
+                            Only eligible providers can participate
+                            in the marketplace matching process.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Submit Service Request
+                    </button>
+
+                    <a
+                        href="/marketplace"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        <% } else { %>
+
+            <!-- No Active Categories -->
+            <div class="empty-state">
+
+                <h3>No Service Categories Available</h3>
+
+                <p>
+                    We currently have no active service categories
+                    available for customer requests.
+                    Please check again later.
+                </p>
+
+                <a
+                    href="/marketplace"
+                    class="btn btn-primary"
+                >
+                    Return to Marketplace
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+
+<% if (categories && categories.length > 0) { %>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const categorySelect = document.getElementById(
+        'service_category_id'
+    )
+
+    const optionsGroup = document.getElementById(
+        'request-options-group'
+    )
+
+    const optionsSearch = document.getElementById(
+        'request-options-search'
+    )
+
+    const optionsList = document.getElementById(
+        'request-options-list'
+    )
+
+    const optionsStatus = document.getElementById(
+        'request-options-status'
+    )
+
+    const providersGroup = document.getElementById(
+        'preferred-providers-group'
+    )
+
+    const providersSearch = document.getElementById(
+        'providers-search'
+    )
+
+    const providersList = document.getElementById(
+        'providers-list'
+    )
+
+    const providersStatus = document.getElementById(
+        'providers-status'
+    )
+
+
+    let optionsController = null
+    let providersController = null
+
+
+    /**
+     * Create an element without inserting untrusted HTML.
+     */
+    function createTextElement(tag, className, text) {
+
+        const element = document.createElement(tag)
+
+        if (className) {
+            element.className = className
+        }
+
+        element.textContent = text || ''
+
+        return element
+    }
+
+
+    /**
+     * Create a checkbox for a selectable item.
+     */
+    function createCheckbox(name, value, labelText, className) {
+
+        const wrapper = document.createElement('label')
+
+        wrapper.className = className
+
+        const checkbox = document.createElement('input')
+
+        checkbox.type = 'checkbox'
+        checkbox.name = name
+        checkbox.value = value
+
+        const text = document.createElement('span')
+
+        text.textContent = labelText
+
+        wrapper.appendChild(checkbox)
+        wrapper.appendChild(text)
+
+        return wrapper
+    }
+
+
+    /**
+     * Filter visible elements using their search text.
+     */
+    function filterItems(searchInput, container) {
+
+        const searchTerm = searchInput.value
+            .trim()
+            .toLowerCase()
+
+        const items = container.querySelectorAll(
+            '[data-search-text]'
+        )
+
+        let visibleCount = 0
+
+        items.forEach(item => {
+
+            const searchableText = item.dataset.searchText || ''
+
+            const matches = searchableText
+                .toLowerCase()
+                .includes(searchTerm)
+
+            item.hidden = !matches
+
+            if (matches) {
+                visibleCount++
+            }
+
+        })
+
+        return visibleCount
+    }
+
+
+    /**
+     * Clear category-specific selections and content.
+     */
+    function resetCategoryContent() {
+
+        optionsList.replaceChildren()
+        providersList.replaceChildren()
+
+        optionsSearch.value = ''
+        providersSearch.value = ''
+
+        optionsGroup.hidden = true
+        providersGroup.hidden = true
+
+        optionsStatus.textContent = ''
+        providersStatus.textContent = ''
+
+    }
+
+
+    /**
+     * Load active service options for the selected category.
+     */
+    async function loadCategoryOptions(categoryId) {
+
+        if (optionsController) {
+            optionsController.abort()
+        }
+
+        optionsController = new AbortController()
+
+        optionsGroup.hidden = false
+
+        optionsList.replaceChildren()
+
+        optionsStatus.textContent =
+            'Loading available service options...'
+
+        try {
+
+            const response = await fetch(
+                `/marketplace/categories/${encodeURIComponent(categoryId)}/options`,
+                {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json'
+                    },
+                    signal: optionsController.signal
+                }
+            )
+
+            const data = await response.json()
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || 'Unable to load service options.'
+                )
+            }
+
+            if (!Array.isArray(data.options) || data.options.length === 0) {
+
+                optionsStatus.textContent =
+                    'No additional service options are available for this category.'
+
+                return
+            }
+
+
+            data.options.forEach(option => {
+
+                const item = document.createElement('div')
+
+                item.className = 'request-option-item'
+
+                item.dataset.searchText = option.keyword_name || ''
+
+                const checkbox = createCheckbox(
+                    'selected_keyword_ids',
+                    option.keyword_id,
+                    option.keyword_name,
+                    'request-option-checkbox'
+                )
+
+                item.appendChild(checkbox)
+
+                optionsList.appendChild(item)
+
+            })
+
+
+            optionsStatus.textContent =
+                `${data.options.length} service options available. Select all that apply.`
+
+        } catch (error) {
+
+            if (error.name === 'AbortError') {
+                return
+            }
+
+            console.error(
+                'Error loading service options:',
+                error
+            )
+
+            optionsStatus.textContent =
+                error.message || 'Unable to load service options.'
+
+        }
+
+    }
+
+
+    /**
+     * Load approved provider services for the selected category.
+     */
+    async function loadCategoryProviders(categoryId) {
+
+        if (providersController) {
+            providersController.abort()
+        }
+
+        providersController = new AbortController()
+
+        providersGroup.hidden = false
+
+        providersList.replaceChildren()
+
+        providersStatus.textContent =
+            'Loading approved provider services...'
+
+        try {
+
+            const response = await fetch(
+                `/marketplace/categories/${encodeURIComponent(categoryId)}/providers`,
+                {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json'
+                    },
+                    signal: providersController.signal
+                }
+            )
+
+            const data = await response.json()
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || 'Unable to load provider services.'
+                )
+            }
+
+            if (
+                !Array.isArray(data.providers) ||
+                data.providers.length === 0
+            ) {
+
+                providersStatus.textContent =
+                    'No approved provider services are currently available in this category. You can still submit your request and use normal marketplace matching.'
+
+                return
+            }
+
+
+            data.providers.forEach(provider => {
+
+                const card = document.createElement('div')
+
+                card.className = 'preferred-provider-card'
+
+                const searchableParts = [
+                    provider.service_name,
+                    provider.description,
+                    provider.location,
+                    provider.service_area
+                ]
+
+                if (Array.isArray(provider.selected_options)) {
+
+                    provider.selected_options.forEach(option => {
+
+                        searchableParts.push(
+                            option.keyword_name
+                        )
+
+                    })
+
+                }
+
+                card.dataset.searchText = searchableParts
+                    .filter(Boolean)
+                    .join(' ')
+
+
+                const checkbox = createCheckbox(
+                    'preferred_service_ids',
+                    provider.user_service_id,
+                    'Select this provider service',
+                    'preferred-provider-checkbox'
+                )
+
+                card.appendChild(checkbox)
+
+
+                card.appendChild(
+                    createTextElement(
+                        'h4',
+                        'preferred-provider-name',
+                        provider.service_name
+                    )
+                )
+
+
+                card.appendChild(
+                    createTextElement(
+                        'p',
+                        'preferred-provider-description',
+                        provider.description
+                    )
+                )
+
+
+                if (provider.location) {
+
+                    card.appendChild(
+                        createTextElement(
+                            'p',
+                            'preferred-provider-location',
+                            `Location: ${provider.location}`
+                        )
+                    )
+
+                }
+
+
+                if (provider.service_area) {
+
+                    card.appendChild(
+                        createTextElement(
+                            'p',
+                            'preferred-provider-area',
+                            `Service Area: ${provider.service_area}`
+                        )
+                    )
+
+                }
+
+
+                if (
+                    Array.isArray(provider.selected_options) &&
+                    provider.selected_options.length > 0
+                ) {
+
+                    const optionsHeading = createTextElement(
+                        'strong',
+                        'preferred-provider-options-heading',
+                        'Services offered:'
+                    )
+
+                    card.appendChild(optionsHeading)
+
+                    const optionsText = provider.selected_options
+                        .map(option => option.keyword_name)
+                        .filter(Boolean)
+                        .join(', ')
+
+                    card.appendChild(
+                        createTextElement(
+                            'p',
+                            'preferred-provider-options',
+                            optionsText
+                        )
+                    )
+
+                }
+
+
+                providersList.appendChild(card)
+
+            })
+
+
+            providersStatus.textContent =
+                `${data.providers.length} approved provider services found. Select any providers you would prefer.`
+
+        } catch (error) {
+
+            if (error.name === 'AbortError') {
+                return
+            }
+
+            console.error(
+                'Error loading provider services:',
+                error
+            )
+
+            providersStatus.textContent =
+                error.message || 'Unable to load provider services.'
+
+        }
+
+    }
+
+
+    /**
+     * Respond to category selection.
+     */
+    categorySelect.addEventListener('change', async () => {
+
+        const categoryId = categorySelect.value
+
+        resetCategoryContent()
+
+        if (!categoryId) {
+
+            return
+        }
+
+        await Promise.all([
+            loadCategoryOptions(categoryId),
+            loadCategoryProviders(categoryId)
+        ])
+
+    })
+
+
+    /**
+     * Search category-specific options.
+     */
+    optionsSearch.addEventListener('input', () => {
+
+        const visibleCount = filterItems(
+            optionsSearch,
+            optionsList
+        )
+
+        if (optionsList.children.length > 0) {
+
+            optionsStatus.textContent = visibleCount > 0
+                ? `${visibleCount} matching service options found.`
+                : 'No matching service options found.'
+
+        }
+
+    })
+
+
+    /**
+     * Search approved provider services.
+     */
+    providersSearch.addEventListener('input', () => {
+
+        const visibleCount = filterItems(
+            providersSearch,
+            providersList
+        )
+
+        if (providersList.children.length > 0) {
+
+            providersStatus.textContent = visibleCount > 0
+                ? `${visibleCount} matching provider services found.`
+                : 'No matching provider services found.'
+
+        }
+
+    })
+
+})
+</script>
+
+<% } %>
+
+
+<%- include('../partials/footer') %>

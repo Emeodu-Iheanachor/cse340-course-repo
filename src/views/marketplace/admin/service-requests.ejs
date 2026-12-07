@@ -1,0 +1,133 @@
+<%- include('../../partials/header') %>
+
+<main class="marketplace-admin-page">
+
+    <section class="page-heading">
+
+        <h1><%= title %></h1>
+
+        <p>
+            Review customer service requests and match
+            them with eligible service providers.
+        </p>
+
+    </section>
+
+
+    <section class="admin-request-list">
+
+        <% if (requests.length === 0) { %>
+
+            <div class="empty-state">
+
+                <h2>No Active Customer Requests</h2>
+
+                <p>
+                    There are currently no open or matched
+                    customer service requests.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+            <% requests.forEach(request => { %>
+
+                <article class="admin-request-card">
+
+                    <div class="admin-request-header">
+
+                        <h2>
+                            <%= request.request_title %>
+                        </h2>
+
+                        <span class="request-status">
+                            <%= request.request_status %>
+                        </span>
+
+                    </div>
+
+
+                    <div class="admin-request-details">
+
+                        <p>
+                            <strong>Request ID:</strong>
+                            <%= request.request_id %>
+                        </p>
+
+                        <p>
+                            <strong>Customer:</strong>
+                            <%= request.customer_name %>
+                        </p>
+
+                        <p>
+                            <strong>Customer Email:</strong>
+                            <%= request.customer_email %>
+                        </p>
+
+                        <p>
+                            <strong>Category:</strong>
+                            <%= request.category_name %>
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <%= request.location || 'Not specified' %>
+                        </p>
+
+                        <p>
+                            <strong>Existing Matches:</strong>
+                            <%= request.match_count %>
+                        </p>
+
+                        <p>
+                            <strong>Date Submitted:</strong>
+                            <%= new Date(request.created_at).toLocaleString() %>
+                        </p>
+
+                    </div>
+
+
+                    <div class="admin-request-description">
+
+                        <h3>Request Description</h3>
+
+                        <p>
+                            <%= request.request_description %>
+                        </p>
+
+                    </div>
+
+
+                    <div class="admin-request-actions">
+
+                        <form
+                            action="/marketplace/admin/requests/<%= request.request_id %>/match"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn-primary"
+                            >
+                                <%= Number(request.match_count) > 0
+                                    ? 'Find Additional Providers'
+                                    : 'Find Matching Providers'
+                                %>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            <% }) %>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include('../../partials/footer') %>

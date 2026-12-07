@@ -1,88 +1,187 @@
 <%- include('../partials/header') %>
 
 <main class="marketplace-container">
+
   <section class="marketplace-section">
+
     <h1>My Services</h1>
 
     <p>
       Manage the services you have submitted to the Service Network Marketplace.
+      You can monitor their approval status, availability, and listing status here.
     </p>
 
+    <!-- Marketplace Navigation -->
     <div class="marketplace-actions">
-      <a href="/marketplace/register-service" class="btn btn-primary">
+
+      <a
+        href="/marketplace/register-service"
+        class="btn btn-primary"
+      >
         Register a New Service
       </a>
 
-      <a href="/marketplace/categories" class="btn btn-secondary">
+      <a
+        href="/marketplace/categories"
+        class="btn btn-secondary"
+      >
         Browse Categories
       </a>
+
+      <a
+        href="/marketplace/my-matches"
+        class="btn btn-secondary"
+      >
+        View My Service Matches
+      </a>
+
     </div>
 
-    <% if (services.length === 0) { %>
 
+    <% if (!services || services.length === 0) { %>
+
+      <!-- Empty State -->
       <div class="empty-state">
+
         <h2>No Services Registered Yet</h2>
 
         <p>
-          You have not submitted any services.
-          Register your first service to get started.
+          You have not submitted any services to the marketplace.
+          Register your first service to make it available for review
+          by the Service Network administration team.
         </p>
+
+        <a
+          href="/marketplace/register-service"
+          class="btn btn-primary"
+        >
+          Register Your First Service
+        </a>
+
       </div>
 
     <% } else { %>
 
+
+      <!-- Registered Services -->
       <div class="service-list">
 
         <% services.forEach(service => { %>
 
           <article class="service-card">
 
-            <h2><%= service.service_name %></h2>
+            <h2>
+              <%= service.service_name %>
+            </h2>
 
-            <p>
-              <strong>Category:</strong>
-              <%= service.category_name %>
-            </p>
 
-            <p>
-              <strong>Description:</strong>
-              <%= service.description %>
-            </p>
+            <!-- Service Information -->
+            <div class="service-details">
 
-            <% if (service.location) { %>
               <p>
-                <strong>Location:</strong>
-                <%= service.location %>
+                <strong>Category:</strong>
+                <%= service.category_name %>
               </p>
-            <% } %>
 
-            <% if (service.service_area) { %>
               <p>
-                <strong>Service Area:</strong>
-                <%= service.service_area %>
+                <strong>Description:</strong>
+                <%= service.description %>
               </p>
-            <% } %>
 
+
+              <% if (service.location) { %>
+
+                <p>
+                  <strong>Location:</strong>
+                  <%= service.location %>
+                </p>
+
+              <% } %>
+
+
+              <% if (service.service_area) { %>
+
+                <p>
+                  <strong>Service Area:</strong>
+                  <%= service.service_area %>
+                </p>
+
+              <% } %>
+
+            </div>
+
+
+            <!-- Approval Status -->
+            <div class="service-status">
+
+              <p>
+                <strong>Approval Status:</strong>
+
+                <span class="status-badge status-<%= service.approval_status %>">
+                  <%= service.approval_status.toUpperCase() %>
+                </span>
+              </p>
+
+
+              <% if (service.approval_status === 'pending') { %>
+
+                <p class="status-message">
+                  Your service registration is awaiting administrative
+                  approval. It will not be included in customer matching
+                  until it is approved.
+                </p>
+
+              <% } else if (service.approval_status === 'approved') { %>
+
+                <p class="status-message">
+                  Your service has been approved by the administration team.
+                  It can be considered for customer matching when it is
+                  available and its listing is active.
+                </p>
+
+              <% } else if (service.approval_status === 'rejected') { %>
+
+                <p class="status-message">
+                  Your service registration was rejected and is not eligible
+                  for customer matching.
+                </p>
+
+              <% } else if (service.approval_status === 'suspended') { %>
+
+                <p class="status-message">
+                  Your service has been suspended and is not currently
+                  eligible for customer matching.
+                </p>
+
+              <% } %>
+
+            </div>
+
+
+            <!-- Availability -->
             <p>
-              <strong>Approval Status:</strong>
+              <strong>Availability:</strong>
 
-              <span class="status-badge status-<%= service.approval_status %>">
-                <%= service.approval_status.toUpperCase() %>
+              <span>
+                <%= service.availability_status.toUpperCase() %>
               </span>
             </p>
 
-            <p>
-              <strong>Availability:</strong>
-              <%= service.availability_status.toUpperCase() %>
-            </p>
 
+            <!-- Listing Status -->
             <p>
               <strong>Listing Status:</strong>
-              <%= service.is_active ? 'Active' : 'Inactive' %>
+
+              <span>
+                <%= service.is_active ? 'Active' : 'Inactive' %>
+              </span>
             </p>
 
+
+            <!-- Submission Date -->
             <p>
               <strong>Submitted:</strong>
+
               <%= new Date(service.created_at).toLocaleDateString() %>
             </p>
 
@@ -95,6 +194,7 @@
     <% } %>
 
   </section>
+
 </main>
 
 <%- include('../partials/footer') %>

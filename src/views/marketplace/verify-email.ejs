@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+<main class="container marketplace-container">
+
+    <section class="marketplace-section">
+
+        <div class="section-heading">
+
+            <h1>Verify Your Email Address</h1>
+
+        </div>
+
+
+        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+
+            <div class="alert alert-danger">
+                <%= errorMessage %>
+            </div>
+
+        <% } else if (verification) { %>
+
+            <p>
+                You are about to verify the email address
+                associated with your Service Network account.
+            </p>
+
+            <p>
+                Email verification confirms that you can
+                access the email address you registered.
+            </p>
+
+            <form
+                action="/marketplace/contact-methods/verify"
+                method="POST"
+                class="marketplace-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="token"
+                    value="<%= token %>"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Confirm Email Address
+                </button>
+
+            </form>
+
+        <% } else { %>
+
+            <div class="alert alert-danger">
+
+                This verification link is invalid, expired,
+                or has already been used.
+
+            </div>
+
+            <p>
+                Return to your contact methods page to
+                request another verification link.
+            </p>
+
+            <a
+                href="/marketplace/contact-methods"
+                class="btn btn-primary"
+            >
+                My Contact Methods
+            </a>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include('../partials/footer') %>

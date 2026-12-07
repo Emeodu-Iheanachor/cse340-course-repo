@@ -584,71 +584,117 @@ const processLoginForm = async (req, res) => {
 /* =========================================================
    PROCESS LOGOUT
 
-   Captures the authenticated user, destroys the session,
-   and records LOGOUT activity.
+   Records LOGOUT activity, regenerates the session,
+   creates a fresh anonymous session, and displays
+   a successful logout notification.
 ========================================================= */
 
-const processLogout = (req, res) => {
+const processLogout = async (req, res) => {
+
+  /* Verify that a session exists. */
 
   if (!req.session) {
+
     return res.redirect('/login')
+
   }
 
 
   /*
-   * Capture user information before destroying the session.
+   * Capture authenticated user information before
+   * regenerating the session.
    */
 
   const user = req.session.user
 
 
-  req.session.destroy(async (error) => {
+  /*
+   * Record logout activity before replacing the session.
+   * Activity logging failure must not prevent logout.
+   */
+
+  if (user?.user_id) {
+
+    try {
+
+      await createActivityLog({
+        user_id: user.user_id,
+        action: 'LOGOUT',
+        description: `User ${user.name} logged out of the application.`,
+        ip_address: req.ip,
+        user_agent: req.get('user-agent')
+      })
+
+    } catch (activityError) {
+
+      console.error(
+        'Logout activity logging failed:',
+        activityError
+      )
+
+    }
+
+  }
+
+
+  /*
+   * Regenerate the session.
+   *
+   * This invalidates the authenticated session and
+   * creates a fresh anonymous session.
+   */
+
+  req.session.regenerate((error) => {
 
     if (error) {
 
       console.error(
-        'Error destroying session during logout:',
+        'Error regenerating session during logout:',
         error
       )
 
-      return res.status(500).redirect('/dashboard')
+      return res.redirect('/login')
 
     }
 
 
     /*
-     * Record logout after successful session destruction.
+     * Store the successful logout notification
+     * in the newly generated anonymous session.
      */
 
-    if (user?.user_id) {
+    req.flash(
+      'success',
+      'You have successfully logged out.'
+    )
 
-      try {
 
-        await createActivityLog({
-          user_id: user.user_id,
-          action: 'LOGOUT',
-          description: `User ${user.name} logged out of the application.`,
-          ip_address: req.ip,
-          user_agent: req.get('user-agent')
-        })
+    /*
+     * Save the new session before redirecting.
+     */
 
-      } catch (activityError) {
+    req.session.save((saveError) => {
+
+      if (saveError) {
 
         console.error(
-          'Logout activity logging failed:',
-          activityError
+          'Error saving logout session:',
+          saveError
         )
+
+        return res.redirect('/login')
 
       }
 
-    }
 
+      /*
+       * Redirect only after the success notification
+       * has been successfully saved.
+       */
 
-    // Clear the session cookie.
-    res.clearCookie('connect.sid')
+      return res.redirect('/login')
 
-
-    return res.redirect('/login')
+    })
 
   })
 

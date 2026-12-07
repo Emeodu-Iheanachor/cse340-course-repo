@@ -1,0 +1,157 @@
+<%- include('../partials/header') %>
+
+<main class="marketplace-container">
+    <section class="marketplace-section">
+
+        <h1>
+            <%= isEditing
+                ? 'Edit Contact Method'
+                : 'Add Contact Method' %>
+        </h1>
+
+        <p>
+            Add or update the email address or mobile number
+            associated with your Service Network account.
+        </p>
+
+
+        <form
+            action="<%= isEditing
+                ? '/marketplace/contact-methods/' + contactMethod.contact_method_id + '/edit'
+                : '/marketplace/contact-methods' %>"
+            method="POST"
+            class="marketplace-form"
+        >
+
+            <% if (!isEditing) { %>
+
+                <div class="form-group">
+
+                    <label for="contact_type">
+                        Contact Type
+                    </label>
+
+                    <select
+                        id="contact_type"
+                        name="contact_type"
+                        required
+                    >
+
+                        <option value="">
+                            Select Contact Type
+                        </option>
+
+                        <option value="email">
+                            Email Address
+                        </option>
+
+                        <option value="mobile">
+                            Mobile Number
+                        </option>
+
+                    </select>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="form-group">
+
+                    <label>Contact Type</label>
+
+                    <p>
+                        <strong>
+                            <%= contactMethod.contact_type === 'email'
+                                ? 'Email Address'
+                                : 'Mobile Number' %>
+                        </strong>
+                    </p>
+
+                </div>
+
+            <% } %>
+
+
+            <div class="form-group">
+
+                <label for="contact_value">
+                    <%= isEditing
+                        ? 'Updated Contact Value'
+                        : 'Contact Value' %>
+                </label>
+
+                <input
+                    type="<%= isEditing && contactMethod.contact_type === 'email'
+                        ? 'email'
+                        : 'text' %>"
+                    id="contact_value"
+                    name="contact_value"
+                    maxlength="255"
+                    required
+                    value="<%= isEditing ? contactMethod.contact_value : '' %>"
+                    placeholder="<%= isEditing
+                        ? 'Enter your updated contact information'
+                        : 'Enter your email address or mobile number' %>"
+                >
+
+            </div>
+
+
+            <% if (!isEditing) { %>
+
+                <div class="form-group">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="is_primary"
+                            value="true"
+                        >
+
+                        Make this my primary contact method
+                    </label>
+
+                    <small>
+                        If you do not already have a primary contact
+                        of this type, your first contact will
+                        automatically become primary.
+                    </small>
+
+                </div>
+
+            <% } else if (contactMethod.is_primary) { %>
+
+                <p>
+                    This is currently your primary contact method.
+                </p>
+
+            <% } %>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    <%= isEditing
+                        ? 'Save Changes'
+                        : 'Add Contact Method' %>
+                </button>
+
+
+                <a
+                    href="/marketplace/contact-methods"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+</main>
+
+<%- include('../partials/footer') %>

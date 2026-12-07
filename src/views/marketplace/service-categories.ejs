@@ -2,66 +2,145 @@
 
 <main class="container marketplace-container">
 
-  <section class="marketplace-hero">
+<!-- =====================================================
+     MARKETPLACE HERO
+====================================================== -->
+
+<section class="marketplace-hero">
+
     <h1>Service Network Marketplace</h1>
 
     <p>
-      Discover trusted services and connect with service providers
-      across your community.
+        Discover trusted services and connect with service providers
+        across your community.
     </p>
-  </section>
 
-  <section class="marketplace-categories">
+</section>
+
+
+<!-- =====================================================
+     CUSTOMER AND SERVICE PROVIDER OPTIONS
+====================================================== -->
+
+<section class="marketplace-section provider-registration-cta">
+
+    <h2>Join the Service Network Marketplace</h2>
+
+    <p>
+        Whether you need a service or have skills to offer,
+        Service Network connects people with opportunities
+        to serve their communities.
+    </p>
+
+    <div class="marketplace-actions">
+
+        <!-- Customer Option -->
+
+        <div class="marketplace-action-card">
+
+            <h3>Looking for a Service?</h3>
+
+            <p>
+                Browse available services or submit a request
+                for the assistance you need.
+            </p>
+
+            <a
+                href="/marketplace/request-service"
+                class="btn"
+            >
+                Request a Service
+            </a>
+
+        </div>
+
+
+        <!-- Service Provider Option -->
+
+        <div class="marketplace-action-card">
+
+            <h3>Have a Service to Offer?</h3>
+
+            <p>
+                Register your service using your existing
+                Service Network account and connect with
+                people who need your assistance.
+            </p>
+
+            <a
+                href="/marketplace/register-service"
+                class="btn btn-primary"
+            >
+                Become a Service Provider
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SERVICE CATEGORIES
+====================================================== -->
+
+<section class="marketplace-categories">
 
     <h2>Explore Service Categories</h2>
 
     <% if (categories && categories.length > 0) { %>
 
-      <div class="category-grid">
+        <div class="category-grid">
 
-        <% categories.forEach(category => { %>
+            <% categories.forEach(category => { %>
 
-          <article class="category-card">
+                <article class="category-card">
 
-            <h3>
-              <a href="/marketplace/categories/<%= encodeURIComponent(category.slug) %>">
-                <%= category.category_name %>
-              </a>
-            </h3>
+                    <h3>
+                        <a href="/marketplace/categories/<%= encodeURIComponent(category.slug) %>">
+                            <%= category.category_name %>
+                        </a>
+                    </h3>
 
-            <p>
-              <%= category.description || 'Explore services in this category.' %>
-            </p>
+                    <p>
+                        <%= category.description || 'Explore services in this category.' %>
+                    </p>
 
-            <p class="service-count">
-              <strong><%= category.service_count %></strong>
-              <%= Number(category.service_count) === 1 ? 'service' : 'services' %>
-              available
-            </p>
+                    <p class="service-count">
 
-            <a
-              class="btn"
-              href="/marketplace/categories/<%= encodeURIComponent(category.slug) %>"
-            >
-              Explore Category
-            </a>
+                        <strong>
+                            <%= category.service_count %>
+                        </strong>
 
-          </article>
+                        <%= Number(category.service_count) === 1 ? 'service' : 'services' %>
+                        available
 
-        <% }) %>
+                    </p>
 
-      </div>
+                    <a
+                        class="btn"
+                        href="/marketplace/categories/<%= encodeURIComponent(category.slug) %>"
+                    >
+                        Explore Category
+                    </a>
+
+                </article>
+
+            <% }) %>
+
+        </div>
 
     <% } else { %>
 
-      <p>
-        No service categories are currently available.
-        Please check back later.
-      </p>
+        <p>
+            No service categories are currently available.
+            Please check back later.
+        </p>
 
     <% } %>
 
-  </section>
+</section>
 
 </main>
 

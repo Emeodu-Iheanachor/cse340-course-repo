@@ -1,97 +1,339 @@
 <%- include('../partials/header') %>
-
 <main class="marketplace-container">
-  <section class="marketplace-section">
-    <h1>Register a Service</h1>
+<section class="marketplace-section">
+<h1>Register a Service</h1>
+<p>
+  Tell your community about the service you provide.
+  Your submission will be reviewed by an administrator
+  before it becomes publicly available.
+</p>
+
+<div class="provider-registration-notice">
+  <h2>Using Your Existing Account</h2>
+
+  <p>
+    You do not need to create a separate provider account.
+    Simply register your service using your existing
+    Service Network account.
+  </p>
+
+  <p>
+    Your service will be submitted for administrator
+    review. Once approved, it can become available
+    to customers in the marketplace.
+  </p>
+</div>
+
+<form
+  action="/marketplace/register-service"
+  method="POST"
+  class="marketplace-form"
+>
+  <div class="form-group">
+    <label for="service_category_id">Service Category</label>
+
+    <select
+      id="service_category_id"
+      name="service_category_id"
+      required
+    >
+      <option value="">Select a category</option>
+
+      <% categories.forEach(category => { %>
+        <option value="<%= category.service_category_id %>">
+          <%= category.category_name %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <!-- Category-specific service options -->
+  <div
+    class="form-group"
+    id="provider-options-group"
+    hidden
+  >
+    <label for="provider-options-search">
+      Specific Services You Provide
+    </label>
 
     <p>
-      Tell your community about the service you provide.
-      Your submission will be reviewed by an administrator
-      before it becomes publicly available.
+      Select all the specific services you provide
+      within your chosen category. You may select
+      more than one option.
     </p>
 
-    <form
-      action="/marketplace/register-service"
-      method="POST"
-      class="marketplace-form"
+    <input
+      type="search"
+      id="provider-options-search"
+      placeholder="Search available service options..."
+      autocomplete="off"
     >
-      <div class="form-group">
-        <label for="service_category_id">Service Category</label>
 
-        <select
-          id="service_category_id"
-          name="service_category_id"
-          required
-        >
-          <option value="">Select a category</option>
+    <p
+      id="provider-options-status"
+      role="status"
+      aria-live="polite"
+    >
+      Select a category to load its service options.
+    </p>
 
-          <% categories.forEach(category => { %>
-            <option value="<%= category.service_category_id %>">
-              <%= category.category_name %>
-            </option>
-          <% }) %>
-        </select>
-      </div>
+    <div
+      id="provider-options-list"
+      class="provider-options-list"
+    ></div>
+  </div>
 
-      <div class="form-group">
-        <label for="service_name">Service Name</label>
+  <div class="form-group">
+    <label for="service_name">Service Name</label>
 
-        <input
-          type="text"
-          id="service_name"
-          name="service_name"
-          minlength="3"
-          required
-          placeholder="e.g. Residential Electrical Installation"
-        >
-      </div>
+    <input
+      type="text"
+      id="service_name"
+      name="service_name"
+      minlength="3"
+      required
+      placeholder="e.g. Residential Electrical Installation"
+    >
+  </div>
 
-      <div class="form-group">
-        <label for="description">Service Description</label>
+  <div class="form-group">
+    <label for="description">Service Description</label>
 
-        <textarea
-          id="description"
-          name="description"
-          rows="6"
-          minlength="20"
-          required
-          placeholder="Describe the services you provide, your experience, and what customers can expect."
-        ></textarea>
-      </div>
+    <textarea
+      id="description"
+      name="description"
+      rows="6"
+      minlength="20"
+      required
+      placeholder="Describe the services you provide, your experience, and what customers can expect."
+    ></textarea>
+  </div>
 
-      <div class="form-group">
-        <label for="location">Location</label>
+  <div class="form-group">
+    <label for="location">Location</label>
 
-        <input
-          type="text"
-          id="location"
-          name="location"
-          placeholder="e.g. Port Harcourt, Rivers State"
-        >
-      </div>
+    <input
+      type="text"
+      id="location"
+      name="location"
+      placeholder="e.g. Port Harcourt, Rivers State"
+    >
+  </div>
 
-      <div class="form-group">
-        <label for="service_area">Service Area</label>
+  <div class="form-group">
+    <label for="service_area">Service Area</label>
 
-        <input
-          type="text"
-          id="service_area"
-          name="service_area"
-          placeholder="e.g. Port Harcourt and surrounding communities"
-        >
-      </div>
+    <input
+      type="text"
+      id="service_area"
+      name="service_area"
+      maxlength="250"
+      placeholder="e.g. Emohua and surrounding communities"
+    >
+  </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">
-          Submit Service
-        </button>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">
+      Submit Service
+    </button>
 
-        <a href="/marketplace/categories" class="btn btn-secondary">
-          Cancel
-        </a>
-      </div>
-    </form>
-  </section>
+    <a
+      href="/marketplace/categories"
+      class="btn btn-secondary"
+    >
+      Cancel
+    </a>
+  </div>
+</form>
+</section>
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const categorySelect = document.getElementById(
+'service_category_id'
+)
 
+const optionsGroup = document.getElementById(
+'provider-options-group'
+)
+
+const optionsSearch = document.getElementById(
+'provider-options-search'
+)
+
+const optionsStatus = document.getElementById(
+'provider-options-status'
+)
+
+const optionsList = document.getElementById(
+'provider-options-list'
+)
+
+let activeController = null
+
+function clearOptions(message) {
+optionsList.replaceChildren()
+optionsSearch.value = ''
+optionsStatus.textContent = message
+}
+
+function filterOptions() {
+const searchTerm = optionsSearch.value
+.trim()
+.toLowerCase()
+
+const optionItems = optionsList.querySelectorAll(
+'.provider-option-item'
+)
+
+let visibleCount = 0
+
+optionItems.forEach(item => {
+const optionName = item.dataset.searchText || ''
+
+const matches = optionName.includes(searchTerm)
+
+item.hidden = !matches
+
+if (matches) {
+visibleCount++
+}
+})
+
+if (optionItems.length > 0 && visibleCount === 0) {
+optionsStatus.textContent =
+'No service options match your search.'
+} else if (optionItems.length > 0) {
+optionsStatus.textContent =
+`${visibleCount} service option(s) displayed.`
+}
+}
+
+function renderOptions(options) {
+optionsList.replaceChildren()
+
+if (!Array.isArray(options) || options.length === 0) {
+optionsStatus.textContent =
+'No active service options are available for this category.'
+
+return
+}
+
+options.forEach(option => {
+const item = document.createElement('div')
+
+item.className = 'provider-option-item'
+
+item.dataset.searchText =
+String(option.keyword_name || '').toLowerCase()
+
+const label = document.createElement('label')
+
+const checkbox = document.createElement('input')
+
+checkbox.type = 'checkbox'
+checkbox.name = 'selected_keyword_ids'
+checkbox.value = option.keyword_id
+
+const text = document.createElement('span')
+
+text.textContent = option.keyword_name
+
+label.appendChild(checkbox)
+label.appendChild(text)
+
+item.appendChild(label)
+
+optionsList.appendChild(item)
+})
+
+optionsStatus.textContent =
+`${options.length} service option(s) available. Select all that apply.`
+}
+
+async function loadCategoryOptions(categoryId) {
+if (activeController) {
+activeController.abort()
+}
+
+clearOptions('Loading service options...')
+
+optionsGroup.hidden = false
+
+activeController = new AbortController()
+
+try {
+const response = await fetch(
+`/marketplace/categories/${encodeURIComponent(categoryId)}/options`,
+{
+method: 'GET',
+credentials: 'same-origin',
+headers: {
+Accept: 'application/json'
+},
+signal: activeController.signal
+}
+)
+
+if (!response.ok) {
+throw new Error(
+'Unable to retrieve service options.'
+)
+}
+
+const data = await response.json()
+
+if (!data.success) {
+throw new Error(
+data.message || 'Unable to load service options.'
+)
+}
+
+renderOptions(data.options)
+
+} catch (error) {
+if (error.name === 'AbortError') {
+return
+}
+
+console.error(
+'Provider service options error:',
+error
+)
+
+clearOptions(
+'Unable to load service options. Please try selecting the category again.'
+)
+}
+}
+
+categorySelect.addEventListener('change', () => {
+const categoryId = categorySelect.value
+
+clearOptions(
+'Select a category to load its service options.'
+)
+
+if (!categoryId) {
+optionsGroup.hidden = true
+
+if (activeController) {
+activeController.abort()
+}
+
+return
+}
+
+loadCategoryOptions(categoryId)
+})
+
+optionsSearch.addEventListener(
+'input',
+filterOptions
+)
+
+optionsGroup.hidden = true
+})
+</script>
 <%- include('../partials/footer') %>

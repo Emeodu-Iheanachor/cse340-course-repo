@@ -113,9 +113,9 @@ const showActivityHistory = async (req, res, next) => {
         ) || 0
       },
 
-      filters: {
-        action,
-        userId: rawUserId
+         filters: {
+           action,
+           userId: userId ? String(userId) : ''
       },
 
       pagination: {
