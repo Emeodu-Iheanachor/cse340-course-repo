@@ -3,22 +3,27 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+
 <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
 >
 
-<title><%= title %> | Service Network</title>
+<title><%= title %> | RalChi Service Network</title>
+
 
 <!-- Favicon -->
+
 <link
     rel="icon"
     href="/favicon.ico"
     type="image/x-icon"
 >
 
+
 <!-- Main Stylesheet -->
+
 <link
     rel="stylesheet"
     href="/css/main.css"
@@ -28,29 +33,36 @@
 <body>
 
 <header class="site-header">
-    <div class="header-inner">
-    <!-- Site Branding -->
+<div class="header-inner">
+
+
+    <!-- =========================================
+         RALCHI SERVICE NETWORK BRANDING
+    ========================================== -->
 
     <a
         href="/"
         class="site-brand"
-        aria-label="Service Network home"
+        aria-label="RalChi Service Network home"
     >
 
         <img
-            src="/images/cse340-service-network.png"
-            alt="CSE 340 Service Network logo"
+            src="/images/RalChi_Logo.png"
+            alt="RalChi Service Network logo"
             class="site-logo"
         >
 
         <span class="site-title">
-            Service Network
+            RalChi Service Network
         </span>
 
     </a>
 
 
-    <!-- Mobile Navigation Toggle -->
+
+    <!-- =========================================
+         MOBILE NAVIGATION TOGGLE
+    ========================================== -->
 
     <button
         class="nav-toggle"
@@ -59,11 +71,16 @@
         aria-expanded="false"
         aria-label="Open navigation menu"
     >
+
         ☰
+
     </button>
 
 
-    <!-- Main Navigation -->
+
+    <!-- =========================================
+         MAIN NAVIGATION
+    ========================================== -->
 
     <nav
         id="site-navigation"
@@ -71,7 +88,8 @@
         aria-label="Main navigation"
     >
 
-        <!-- Home -->
+
+        <!-- HOME -->
 
         <a
             href="/"
@@ -82,7 +100,8 @@
         </a>
 
 
-        <!-- About Service Network -->
+
+        <!-- ABOUT -->
 
         <a
             href="/about"
@@ -93,56 +112,64 @@
         </a>
 
 
-        <!-- Partner Organizations -->
+
+        <!-- PARTNER ORGANIZATIONS -->
 
         <a
             href="/organizations"
-            class="<%= currentPath.startsWith('/organization') ? 'active' : '' %>"
-            <% if (currentPath.startsWith('/organization')) { %>aria-current="page"<% } %>
+            class="<%= currentPath.startsWith('/organizations') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/organizations')) { %>aria-current="page"<% } %>
         >
             Our Partner Organizations
         </a>
 
 
-        <!-- Service Projects -->
+
+        <!-- SERVICE PROJECTS -->
 
         <a
             href="/projects"
-            class="<%= currentPath.startsWith('/project') ? 'active' : '' %>"
-            <% if (currentPath.startsWith('/project')) { %>aria-current="page"<% } %>
+            class="<%= currentPath.startsWith('/projects') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/projects')) { %>aria-current="page"<% } %>
         >
             Service Projects
         </a>
 
 
-        <!-- Service Project Categories -->
+
+        <!-- SERVICE PROJECT CATEGORIES -->
 
         <a
             href="/categories"
-            class="<%= currentPath.startsWith('/categor') ? 'active' : '' %>"
-            <% if (currentPath.startsWith('/categor')) { %>aria-current="page"<% } %>
+            class="<%= currentPath.startsWith('/categories') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/categories')) { %>aria-current="page"<% } %>
         >
             Service Project Categories
         </a>
 
 
-        <!-- Public Service Network Marketplace -->
+
+        <!-- PUBLIC SERVICE NETWORK MARKETPLACE -->
 
         <a
             href="/marketplace"
-            class="<%= (currentPath === '/marketplace' || currentPath.startsWith('/marketplace/categories')) ? 'active' : '' %>"
-            <% if (currentPath === '/marketplace' || currentPath.startsWith('/marketplace/categories')) { %>aria-current="page"<% } %>
+            class="<%= currentPath.startsWith('/marketplace') ? 'active' : '' %>"
+            <% if (currentPath.startsWith('/marketplace')) { %>aria-current="page"<% } %>
         >
             Service Marketplace
         </a>
 
 
-        <!-- Authentication Navigation -->
+
+        <!-- =========================================
+             AUTHENTICATED USER NAVIGATION
+        ========================================== -->
 
         <% if (isLoggedIn && user) { %>
 
 
-            <!-- User Dashboard -->
+
+            <!-- USER DASHBOARD -->
 
             <a
                 href="/dashboard"
@@ -153,7 +180,8 @@
             </a>
 
 
-            <!-- Customer Service Requests -->
+
+            <!-- REQUEST A SERVICE -->
 
             <a
                 href="/marketplace/request-service"
@@ -164,18 +192,20 @@
             </a>
 
 
-            <!-- Customer Service Request History -->
+
+            <!-- MY SERVICE REQUESTS -->
 
             <a
                 href="/marketplace/my-requests"
-                class="<%= currentPath === '/marketplace/my-requests' ? 'active' : '' %>"
-                <% if (currentPath === '/marketplace/my-requests') { %>aria-current="page"<% } %>
+                class="<%= currentPath.startsWith('/marketplace/my-requests') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/marketplace/my-requests')) { %>aria-current="page"<% } %>
             >
                 My Service Requests
             </a>
 
 
-            <!-- Service Provider Registration -->
+
+            <!-- BECOME A SERVICE PROVIDER -->
 
             <a
                 href="/marketplace/register-service"
@@ -185,7 +215,9 @@
                 Become a Service Provider
             </a>
 
-            <!-- Provider's Registered Services -->
+
+
+            <!-- MY REGISTERED SERVICES -->
 
             <a
                 href="/marketplace/my-services"
@@ -195,18 +227,21 @@
                 My Registered Services
             </a>
 
-            <!-- Provider Service Matches -->
+
+
+            <!-- MY SERVICE MATCHES -->
 
             <a
-                 href="/marketplace/my-matches"
-                 class="<%= currentPath.startsWith('/marketplace/my-matches') ? 'active' : '' %>"
-                 <% if (currentPath.startsWith('/marketplace/my-matches')) { %>aria-current="page"<% } %>
+                href="/marketplace/my-matches"
+                class="<%= currentPath.startsWith('/marketplace/my-matches') ? 'active' : '' %>"
+                <% if (currentPath.startsWith('/marketplace/my-matches')) { %>aria-current="page"<% } %>
             >
-                 My Service Matches
+                My Service Matches
             </a>
 
 
-            <!-- User Contact Methods -->
+
+            <!-- MY CONTACT METHODS -->
 
             <a
                 href="/marketplace/contact-methods"
@@ -217,12 +252,16 @@
             </a>
 
 
-            <!-- Administrator-Only Navigation -->
+
+            <!-- =========================================
+                 ADMINISTRATOR NAVIGATION
+            ========================================== -->
 
             <% if (isAdmin) { %>
 
 
-                <!-- Manage Users -->
+
+                <!-- MANAGE USERS -->
 
                 <a
                     href="/users"
@@ -233,7 +272,8 @@
                 </a>
 
 
-                <!-- Activity History -->
+
+                <!-- ACTIVITY HISTORY -->
 
                 <a
                     href="/activity-logs"
@@ -244,7 +284,8 @@
                 </a>
 
 
-                <!-- Marketplace Service Approvals -->
+
+                <!-- MARKETPLACE APPROVALS -->
 
                 <a
                     href="/marketplace/admin/services"
@@ -255,17 +296,22 @@
                 </a>
 
 
+
             <% } %>
 
 
-            <!-- Logged-in User -->
+
+            <!-- LOGGED-IN USER NAME -->
 
             <span class="nav-user">
+
                 <%= user.name %>
+
             </span>
 
 
-            <!-- Logout -->
+
+            <!-- LOGOUT -->
 
             <form
                 action="/logout"
@@ -283,10 +329,12 @@
             </form>
 
 
+
         <% } else { %>
 
 
-            <!-- Login -->
+
+            <!-- LOGIN -->
 
             <a
                 href="/login"
@@ -297,7 +345,8 @@
             </a>
 
 
-            <!-- Register -->
+
+            <!-- REGISTER -->
 
             <a
                 href="/register"
@@ -308,17 +357,21 @@
             </a>
 
 
+
         <% } %>
+
 
     </nav>
 
 </div>
 </header>
 
-<!-- Flash Messages -->
+
+<!-- =========================================      FLASH MESSAGES ========================================== -->
 
 <% if (typeof flash === 'function') { %>
 <% const messages = flash(); %>
+
 <% Object.keys(messages).forEach(type => { %>
 
     <% if (Array.isArray(messages[type]) && messages[type].length > 0) { %>

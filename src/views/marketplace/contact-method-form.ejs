@@ -1,6 +1,7 @@
 <%- include('../partials/header') %>
 
-<main class="marketplace-container">
+<main class="marketplace-container contact-method-form-page">
+
     <section class="marketplace-section">
 
         <h1>
@@ -10,148 +11,281 @@
         </h1>
 
         <p>
-            Add or update the email address or mobile number
+            Add or update the email address and mobile number
             associated with your Service Network account.
         </p>
 
 
-        <form
-            action="<%= isEditing
-                ? '/marketplace/contact-methods/' + contactMethod.contact_method_id + '/edit'
-                : '/marketplace/contact-methods' %>"
-            method="POST"
-            class="marketplace-form"
-        >
+        <% if (!isEditing) { %>
 
-            <% if (!isEditing) { %>
+            <!-- EMAIL ADDRESS FORM -->
 
-                <div class="form-group">
+            <section class="contact-method-form-card">
 
-                    <label for="contact_type">
-                        Contact Type
-                    </label>
-
-                    <select
-                        id="contact_type"
-                        name="contact_type"
-                        required
-                    >
-
-                        <option value="">
-                            Select Contact Type
-                        </option>
-
-                        <option value="email">
-                            Email Address
-                        </option>
-
-                        <option value="mobile">
-                            Mobile Number
-                        </option>
-
-                    </select>
-
-                </div>
-
-            <% } else { %>
-
-                <div class="form-group">
-
-                    <label>Contact Type</label>
-
-                    <p>
-                        <strong>
-                            <%= contactMethod.contact_type === 'email'
-                                ? 'Email Address'
-                                : 'Mobile Number' %>
-                        </strong>
-                    </p>
-
-                </div>
-
-            <% } %>
-
-
-            <div class="form-group">
-
-                <label for="contact_value">
-                    <%= isEditing
-                        ? 'Updated Contact Value'
-                        : 'Contact Value' %>
-                </label>
-
-                <input
-                    type="<%= isEditing && contactMethod.contact_type === 'email'
-                        ? 'email'
-                        : 'text' %>"
-                    id="contact_value"
-                    name="contact_value"
-                    maxlength="255"
-                    required
-                    value="<%= isEditing ? contactMethod.contact_value : '' %>"
-                    placeholder="<%= isEditing
-                        ? 'Enter your updated contact information'
-                        : 'Enter your email address or mobile number' %>"
-                >
-
-            </div>
-
-
-            <% if (!isEditing) { %>
-
-                <div class="form-group">
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="is_primary"
-                            value="true"
-                        >
-
-                        Make this my primary contact method
-                    </label>
-
-                    <small>
-                        If you do not already have a primary contact
-                        of this type, your first contact will
-                        automatically become primary.
-                    </small>
-
-                </div>
-
-            <% } else if (contactMethod.is_primary) { %>
+                <h2>Email Address</h2>
 
                 <p>
-                    This is currently your primary contact method.
+                    Add an email address where you can receive
+                    Service Network notifications and verification links.
                 </p>
 
-            <% } %>
-
-
-            <div class="form-actions">
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
+                <form
+                    action="/marketplace/contact-methods"
+                    method="POST"
+                    class="marketplace-form"
                 >
-                    <%= isEditing
-                        ? 'Save Changes'
-                        : 'Add Contact Method' %>
-                </button>
 
+                    <input
+                        type="hidden"
+                        name="contact_type"
+                        value="email"
+                    >
+
+                    <div class="form-group">
+
+                        <label for="email_contact_value">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email_contact_value"
+                            name="contact_value"
+                            maxlength="255"
+                            required
+                            autocomplete="email"
+                            placeholder="Enter your email address"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="contact-primary-option">
+
+                            <input
+                                type="checkbox"
+                                name="is_primary"
+                                value="true"
+                            >
+
+                            Make this my primary email address
+
+                        </label>
+
+                        <small>
+                            Your first email address will automatically
+                            become primary if you do not already have
+                            a primary email address.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Add Email Address
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- MOBILE NUMBER FORM -->
+
+            <section class="contact-method-form-card">
+
+                <h2>Mobile Number</h2>
+
+                <p>
+                    Add a mobile number where you can receive
+                    Service Network SMS notifications and verification codes.
+                </p>
+
+                <form
+                    action="/marketplace/contact-methods"
+                    method="POST"
+                    class="marketplace-form"
+                >
+
+                    <input
+                        type="hidden"
+                        name="contact_type"
+                        value="mobile"
+                    >
+
+                    <div class="form-group">
+
+                        <label for="mobile_contact_value">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="mobile_contact_value"
+                            name="contact_value"
+                            maxlength="255"
+                            required
+                            autocomplete="tel"
+                            placeholder="e.g. +2348012345678"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="contact-primary-option">
+
+                            <input
+                                type="checkbox"
+                                name="is_primary"
+                                value="true"
+                            >
+
+                            Make this my primary mobile number
+
+                        </label>
+
+                        <small>
+                            Your first mobile number will automatically
+                            become primary if you do not already have
+                            a primary mobile number.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Add Mobile Number
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <div class="form-actions contact-method-page-actions">
 
                 <a
                     href="/marketplace/contact-methods"
                     class="btn btn-secondary"
                 >
-                    Cancel
+                    Back to Contact Methods
                 </a>
 
             </div>
 
-        </form>
+
+        <% } else { %>
+
+
+            <!-- EDIT EXISTING CONTACT METHOD -->
+
+            <section class="contact-method-form-card">
+
+                <h2>
+                    Edit
+                    <%= contactMethod.contact_type === 'email'
+                        ? 'Email Address'
+                        : 'Mobile Number' %>
+                </h2>
+
+                <form
+                    action="/marketplace/contact-methods/<%= contactMethod.contact_method_id %>/edit"
+                    method="POST"
+                    class="marketplace-form"
+                >
+
+                    <div class="form-group">
+
+                        <label>Contact Type</label>
+
+                        <p>
+                            <strong>
+                                <%= contactMethod.contact_type === 'email'
+                                    ? 'Email Address'
+                                    : 'Mobile Number' %>
+                            </strong>
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contact_value">
+                            Updated Contact Value
+                        </label>
+
+                        <input
+                            type="<%= contactMethod.contact_type === 'email'
+                                ? 'email'
+                                : 'tel' %>"
+                            id="contact_value"
+                            name="contact_value"
+                            maxlength="255"
+                            required
+                            autocomplete="<%= contactMethod.contact_type === 'email'
+                                ? 'email'
+                                : 'tel' %>"
+                            value="<%= contactMethod.contact_value %>"
+                            placeholder="Enter your updated contact information"
+                        >
+
+                    </div>
+
+
+                    <% if (contactMethod.is_primary) { %>
+
+                        <p class="contact-primary-notice">
+                            This is currently your primary contact method.
+                        </p>
+
+                    <% } %>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Save Changes
+                        </button>
+
+                        <a
+                            href="/marketplace/contact-methods"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        <% } %>
 
     </section>
+
 </main>
 
 <%- include('../partials/footer') %>

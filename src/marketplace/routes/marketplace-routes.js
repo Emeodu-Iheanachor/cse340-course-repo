@@ -63,6 +63,25 @@ import {
 } from '../controllers/contact-verification-controller.js'
 
 
+// Mobile verification controller.
+import {
+    requestMobileVerification,
+    processMobileVerification
+} from '../controllers/mobile-verification-controller.js'
+
+
+// Notification preferences controller.
+import {
+    showNotificationPreferences,
+    updateNotificationPreferences
+} from '../controllers/notifications-controller.js'
+
+import {
+    setCsrfToken,
+    verifyCsrfToken
+} from '../../middleware/csrf.js'
+
+
 const router = express.Router()
 
 
@@ -243,6 +262,26 @@ router.post(
 
 
 /* =========================================================
+MOBILE VERIFICATION ROUTES
+========================================================= */
+
+// Request a mobile verification OTP.
+// Only the authenticated owner can request verification.
+router.post(
+    '/contact-methods/:id/mobile-verification/request',
+    requireLogin,
+    requestMobileVerification
+)
+
+// Confirm a mobile verification OTP.
+// Only the authenticated owner can verify the number.
+router.post(
+    '/contact-methods/:id/mobile-verification/confirm',
+    requireLogin,
+    processMobileVerification
+)
+
+/* =========================================================
 AUTHENTICATED CUSTOMER SERVICE REQUEST ROUTES
 ========================================================= */
 
@@ -273,6 +312,28 @@ router.get(
     requireLogin,
     showCustomerRequestMatches
 )
+
+
+/* =========================================================
+AUTHENTICATED NOTIFICATION PREFERENCE ROUTES
+========================================================= */
+
+// Display notification preferences with a session CSRF token.
+router.get(
+    '/notifications/preferences',
+    requireLogin,
+    setCsrfToken,
+    showNotificationPreferences
+)
+
+// Verify CSRF token before updating notification preferences.
+router.post(
+    '/notifications/preferences',
+    requireLogin,
+    verifyCsrfToken,
+    updateNotificationPreferences
+)
+
 
 
 /* =========================================================

@@ -49,7 +49,7 @@ export async function sendEmail({
         )
 
         throw new Error(
-            'The verification email could not be delivered. Please try again later.'
+            'The email could not be delivered. Please try again later.'
         )
     }
 

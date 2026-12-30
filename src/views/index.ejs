@@ -1,104 +1,137 @@
 <%- include('partials/header') %>
 
-<main>
+<main class="ralchi-home">
+<!-- HOME PAGE INTRODUCTION -->
+<section class="page-hero ralchi-intro">
 
-    <!-- Home Page Introduction -->
-    <section class="page-hero">
+    <h1><%= title %></h1>
 
-        <h1><%= title %></h1>
+    <h2>
+        Welcome to RalChi Service Network!
+    </h2>
 
-        <h2>Welcome to the CSE 340 Service Network!</h2>
+    <p>
+        Connecting skills, professionals, businesses, companies,
+        and service providers through opportunities for collaboration,
+        innovation, and sustainable growth.
+    </p>
 
-        <p>
-            Our mission is to promote service across the world by connecting
-            volunteers with service opportunities in their community.
-        </p>
+    <p>
+        Discover opportunities, showcase your expertise,
+        connect with trusted professionals, and grow your business
+        through a powerful service network.
+    </p>
 
-        <p>
-            Explore our partner organizations and discover service projects
-            where you can make a difference.
-        </p>
-
-    </section>
+</section>
 
 
-    <!-- Service Network Logo -->
+<!-- RALCHI SERVICE NETWORK HERO BANNER -->
+<section class="ralchi-hero-banner">
+
     <img
-        class="main-logo"
-        src="/images/cse340-service-network.png"
-        alt="CSE 340 Service Network Logo"
+        src="/images/Ralchi_Service_Network_hero.png"
+        alt="RalChi Service Network connecting professionals, skills, businesses, and companies across different industries"
+        class="ralchi-hero-image"
     >
 
-
-    <!-- Service Opportunities -->
-    <section class="home-sections">
-
-        <article class="home-card">
-
-            <h2>Partner Organizations</h2>
-
-            <p>
-                Learn about organizations that provide meaningful
-                opportunities to serve in the community.
-            </p>
-
-            <a href="/organizations" class="page-link">
-                View Organizations
-            </a>
-
-        </article>
+</section>
 
 
-        <article class="home-card">
+<!-- SERVICE NETWORK OPPORTUNITIES -->
+<section class="home-sections">
 
-            <h2>Service Projects</h2>
+    <article class="home-card">
 
-            <p>
-                Browse available service projects and learn more about
-                opportunities to participate.
-            </p>
+        <h2>Partner Organizations</h2>
 
-            <a href="/projects" class="page-link">
-                View Service Projects
-            </a>
+        <p>
+            Connect with organizations, companies, and business
+            partners to explore meaningful professional
+            and commercial opportunities.
+        </p>
 
-        </article>
+        <a href="/organizations" class="page-link">
+            Explore Organizations
+        </a>
 
-
-        <article class="home-card">
-
-            <h2>Project Categories</h2>
-
-            <p>
-                Explore service projects by category, including community,
-                educational, environmental, and health-related service.
-            </p>
-
-            <a href="/categories" class="page-link">
-                View Categories
-            </a>
-
-        </article>
-
-    </section>
+    </article>
 
 
-    <!-- Logged-In User Dashboard -->
-    <% if (isLoggedIn) { %>
+    <article class="home-card">
 
-        <div class="dashboard-link">
+        <h2>Service Projects</h2>
 
-            <a
-                href="/dashboard"
-                class="button button-primary"
-            >
-                My Dashboard
-            </a>
+        <p>
+            Discover available projects, connect with skilled
+            professionals, and find opportunities to collaborate
+            on projects that create value.
+        </p>
 
-        </div>
+        <a href="/projects" class="page-link">
+            Explore Projects
+        </a>
 
-    <% } %>
+    </article>
 
+
+    <article class="home-card">
+
+        <h2>Service Categories</h2>
+
+        <p>
+            Explore different professional skills, trades,
+            industries, business services, and specialized
+            service categories.
+        </p>
+
+        <a href="/categories" class="page-link">
+            Explore Categories
+        </a>
+
+    </article>
+
+</section>
+
+
+<!-- MARKETPLACE PROMOTION -->
+<section class="ralchi-marketplace-intro">
+
+    <h2>
+        Your Skills. Our Network. Greater Opportunities.
+    </h2>
+
+    <p>
+        Whether you are a skilled professional, entrepreneur,
+        service provider, business owner, or company,
+        RalChi Service Network creates opportunities
+        to connect, collaborate, and grow.
+    </p>
+
+    <a
+        href="/marketplace"
+        class="button button-primary"
+    >
+        Explore Our Marketplace
+    </a>
+
+</section>
+
+
+<!-- LOGGED-IN USER DASHBOARD -->
+<% if (isLoggedIn) { %>
+
+    <div class="dashboard-link">
+
+        <a
+            href="/dashboard"
+            class="button button-primary"
+        >
+            My Dashboard
+        </a>
+
+    </div>
+
+<% } %>
 </main>
 
 <%- include('partials/footer') %>

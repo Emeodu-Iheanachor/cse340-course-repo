@@ -1,0 +1,233 @@
+<%- include('../partials/header') %>
+<main class="marketplace-container notification-preferences-page">
+<section class="marketplace-section">
+
+    <div class="notification-preferences-header">
+
+        <h1>Notification Preferences</h1>
+
+        <p>
+            Choose how you would like Service Network to notify you
+            about service matches and updates.
+        </p>
+
+    </div>
+
+
+    <div class="notification-preferences-info">
+
+        <h2>Manage Your Notifications</h2>
+
+        <p>
+            You can enable or disable email and SMS notifications
+            for each activity below. Notifications will only be sent
+            through contact methods that you have verified.
+        </p>
+
+    </div>
+
+
+    <form
+    action="/marketplace/notifications/preferences"
+    method="POST"
+    class="notification-preferences-form"
+    >
+
+    <input
+        type="hidden"
+        name="_csrf"
+        value="<%= csrfToken %>"
+    >
+
+
+        <!-- NEW PROVIDER MATCH -->
+
+        <fieldset class="notification-preference-group">
+
+            <legend>New Provider Match</legend>
+
+            <p>
+                Receive a notification when you are matched with a new
+                customer service request.
+
+            </p>
+
+            <div class="notification-preference-options">
+
+                <label class="notification-preference-option">
+
+                    <input
+                        type="checkbox"
+                        name="new_provider_match_email"
+                        value="true"
+                        <%= preferences.some(
+                            preference =>
+                                preference.notification_type === 'new_provider_match' &&
+                                preference.channel === 'email' &&
+                                preference.is_enabled
+                        ) ? 'checked' : '' %>
+                    >
+
+                    <span>Email Notifications</span>
+
+                </label>
+
+
+                <label class="notification-preference-option">
+
+                    <input
+                        type="checkbox"
+                        name="new_provider_match_sms"
+                        value="true"
+                        <%= preferences.some(
+                            preference =>
+                                preference.notification_type === 'new_provider_match' &&
+                                preference.channel === 'sms' &&
+                                preference.is_enabled
+                        ) ? 'checked' : '' %>
+                    >
+
+                    <span>SMS Notifications</span>
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- MATCH ACCEPTED -->
+
+        <fieldset class="notification-preference-group">
+
+            <legend>Match Accepted</legend>
+
+            <p>
+                Receive a notification when a provider accepts
+                your service request.
+            </p>
+
+            <div class="notification-preference-options">
+
+                <label class="notification-preference-option">
+
+                    <input
+                        type="checkbox"
+                        name="match_accepted_email"
+                        value="true"
+                        <%= preferences.some(
+                            preference =>
+                                preference.notification_type === 'match_accepted' &&
+                                preference.channel === 'email' &&
+                                preference.is_enabled
+                        ) ? 'checked' : '' %>
+                    >
+
+                    <span>Email Notifications</span>
+
+                </label>
+
+
+                <label class="notification-preference-option">
+
+                    <input
+                        type="checkbox"
+                        name="match_accepted_sms"
+                        value="true"
+                        <%= preferences.some(
+                            preference =>
+                                preference.notification_type === 'match_accepted' &&
+                                preference.channel === 'sms' &&
+                                preference.is_enabled
+                        ) ? 'checked' : '' %>
+                    >
+
+                    <span>SMS Notifications</span>
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- MATCH DECLINED -->
+
+        <fieldset class="notification-preference-group">
+
+            <legend>Match Declined</legend>
+
+            <p>
+                Receive a notification when a provider declines
+                your service request match.
+            </p>
+
+            <div class="notification-preference-options">
+
+                <label class="notification-preference-option">
+
+                    <input
+                        type="checkbox"
+                        name="match_declined_email"
+                        value="true"
+                        <%= preferences.some(
+                            preference =>
+                                preference.notification_type === 'match_declined' &&
+                                preference.channel === 'email' &&
+                                preference.is_enabled
+                        ) ? 'checked' : '' %>
+                    >
+
+                    <span>Email Notifications</span>
+
+                </label>
+
+
+                <label class="notification-preference-option">
+
+                    <input
+                        type="checkbox"
+                        name="match_declined_sms"
+                        value="true"
+                        <%= preferences.some(
+                            preference =>
+                                preference.notification_type === 'match_declined' &&
+                                preference.channel === 'sms' &&
+                                preference.is_enabled
+                        ) ? 'checked' : '' %>
+                    >
+
+                    <span>SMS Notifications</span>
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- FORM ACTIONS -->
+
+        <div class="notification-preferences-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save Preferences
+            </button>
+
+            <a
+                href="/marketplace"
+                class="btn btn-secondary"
+            >
+                Back to Marketplace
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+</main>
+<%- include('../partials/footer') %>

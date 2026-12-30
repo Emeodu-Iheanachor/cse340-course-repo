@@ -1,7 +1,6 @@
 <%- include('../partials/header') %>
 
-<main class="marketplace-container">
-
+<main class="marketplace-container contact-methods-page">
     <section class="marketplace-section">
 
         <h1>My Contact Methods</h1>
@@ -15,6 +14,9 @@
             Your contact information can help customers and service
             providers communicate with you when necessary.
         </p>
+
+
+        <!-- CONTACT METHOD NAVIGATION -->
 
         <div class="marketplace-actions">
 
@@ -34,6 +36,8 @@
 
         </div>
 
+
+        <!-- EMPTY CONTACT METHODS STATE -->
 
         <% if (contactMethods.length === 0) { %>
 
@@ -58,17 +62,25 @@
 
         <% } else { %>
 
+
+            <!-- CONTACT METHODS LIST -->
+
             <div class="service-list">
 
                 <% contactMethods.forEach(contact => { %>
 
                     <article class="service-card">
 
+                        <!-- CONTACT TYPE -->
+
                         <h2>
                             <%= contact.contact_type === 'email'
                                 ? 'Email Address'
                                 : 'Mobile Number' %>
                         </h2>
+
+
+                        <!-- CONTACT VALUE -->
 
                         <p>
                             <strong>Contact:</strong>
@@ -122,6 +134,8 @@
                             </p>
 
 
+                            <!-- VERIFIED CONTACT -->
+
                             <% if (contact.is_verified) { %>
 
                                 <% if (contact.verified_at) { %>
@@ -138,7 +152,13 @@
 
                                 <% } %>
 
+
+                            <!-- UNVERIFIED CONTACT -->
+
                             <% } else { %>
+
+
+                                <!-- EMAIL VERIFICATION -->
 
                                 <% if (contact.contact_type === 'email') { %>
 
@@ -162,12 +182,75 @@
                                         that you can access it.
                                     </p>
 
-                                <% } else { %>
+
+                                <!-- MOBILE VERIFICATION -->
+
+                                <% } else if (contact.contact_type === 'mobile') { %>
+
+
+                                    <!-- REQUEST MOBILE VERIFICATION CODE -->
+
+                                    <form
+                                        action="/marketplace/contact-methods/<%= contact.contact_method_id %>/mobile-verification/request"
+                                        method="POST"
+                                        class="contact-verification-form"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-primary"
+                                        >
+                                            Send Verification Code
+                                        </button>
+
+                                    </form>
 
                                     <p class="contact-verification-note">
-                                        Mobile number verification will be
-                                        available in a future update.
+                                        A six-digit verification code will be sent to this mobile number.
+                                        The code expires after five minutes.
                                     </p>
+
+
+                                    <!-- CONFIRM MOBILE VERIFICATION CODE -->
+
+                                    <form
+                                        action="/marketplace/contact-methods/<%= contact.contact_method_id %>/mobile-verification/confirm"
+                                        method="POST"
+                                        class="contact-verification-form"
+                                    >
+
+                                        <div class="form-group">
+
+                                            <label
+                                                for="mobile_otp_<%= contact.contact_method_id %>"
+                                            >
+                                                Enter Verification Code
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="mobile_otp_<%= contact.contact_method_id %>"
+                                                name="otp"
+                                                inputmode="numeric"
+                                                autocomplete="one-time-code"
+                                                pattern="[0-9]{6}"
+                                                minlength="6"
+                                                maxlength="6"
+                                                required
+                                                placeholder="Enter six-digit code"
+                                            >
+
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-primary"
+                                        >
+                                            Verify Mobile Number
+                                        </button>
+
+                                    </form>
+
 
                                 <% } %>
 
@@ -191,6 +274,8 @@
 
                         <div class="marketplace-actions">
 
+                            <!-- EDIT CONTACT -->
+
                             <a
                                 href="/marketplace/contact-methods/<%= contact.contact_method_id %>/edit"
                                 class="btn btn-secondary"
@@ -198,6 +283,8 @@
                                 Edit
                             </a>
 
+
+                            <!-- SET PRIMARY CONTACT -->
 
                             <% if (!contact.is_primary) { %>
 
@@ -217,6 +304,8 @@
 
                             <% } %>
 
+
+                            <!-- DELETE CONTACT -->
 
                             <form
                                 action="/marketplace/contact-methods/<%= contact.contact_method_id %>/delete"

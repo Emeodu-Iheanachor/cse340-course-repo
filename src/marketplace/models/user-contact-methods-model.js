@@ -535,33 +535,50 @@ export async function updateContactMethod(
             throw new Error('Contact method update failed.')
         }
 
-        /*
-         * Revoke outstanding verification tokens when
-         * an email address changes.
+       /*
+         * Revoke outstanding verification records whenever
+         * the contact value changes.
          *
-         * This prevents a verification link sent to the
-         * previous email address from verifying the new one.
-         *
-         * The operation is inside the same transaction as
-         * the contact update.
+         * This prevents verification tokens or OTPs issued
+         * for the previous contact value from verifying
+         * the updated contact value.
          */
-        if (
-            valueChanged &&
-            existingContact.contact_type === 'email'
-        ) {
 
-            await client.query(
-                `
-                    UPDATE contact_verification_tokens
+        if (valueChanged) {
 
-                    SET revoked_at = CURRENT_TIMESTAMP
+            if (existingContact.contact_type === 'email') {
 
-                    WHERE contact_method_id = $1
-                      AND consumed_at IS NULL
-                      AND revoked_at IS NULL
-                `,
-                [contactId]
-            )
+                await client.query(
+                    `
+                        UPDATE contact_verification_tokens
+
+                        SET revoked_at = CURRENT_TIMESTAMP
+
+                        WHERE contact_method_id = $1
+                          AND consumed_at IS NULL
+                          AND revoked_at IS NULL
+                    `,
+                    [contactId]
+                )
+
+            } else if (
+                existingContact.contact_type === 'mobile'
+            ) {
+
+                await client.query(
+                    `
+                        UPDATE mobile_verification_otps
+
+                        SET revoked_at = CURRENT_TIMESTAMP
+
+                        WHERE contact_method_id = $1
+                          AND consumed_at IS NULL
+                          AND revoked_at IS NULL
+                    `,
+                    [contactId]
+                )
+
+            }
 
         }
 

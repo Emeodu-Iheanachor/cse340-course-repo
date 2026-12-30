@@ -5503,3 +5503,1557 @@ footer img,
     }
 
 }
+
+/* =========================================================
+   MARKETPLACE CONTACT VERIFICATION
+========================================================= */
+
+.contact-verification {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border: 1px solid #d9e2e2;
+    border-radius: 8px;
+    background: #f8fbfb;
+}
+
+.contact-verification > p {
+    margin-bottom: 0.75rem;
+}
+
+.contact-verification-date {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.contact-verification-form {
+    margin: 1rem 0;
+}
+
+.contact-verification-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.contact-verification-note {
+    display: block;
+    margin-top: 0.5rem;
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.contact-verification-form input {
+    max-width: 320px;
+}
+
+
+/* =========================================================
+   MARKETPLACE REQUEST OPTIONS
+========================================================= */
+
+#request-options-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.request-option-item {
+    padding: 0.9rem;
+    border: 1px solid #d9e2e2;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.request-option-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.request-option-checkbox input {
+    width: auto;
+    margin: 0;
+}
+
+
+/* =========================================================
+   MARKETPLACE PREFERRED PROVIDERS
+========================================================= */
+
+#providers-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.preferred-provider-card {
+    padding: 1.2rem;
+    border: 1px solid #d9e2e2;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.preferred-provider-card:hover {
+    border-color: #176b68;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.preferred-provider-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+.preferred-provider-checkbox input {
+    width: auto;
+    margin: 0;
+}
+
+.preferred-provider-name {
+    margin-bottom: 0.65rem;
+    color: #176b68;
+}
+
+.preferred-provider-description,
+.preferred-provider-location,
+.preferred-provider-area,
+.preferred-provider-options {
+    margin-bottom: 0.65rem;
+    line-height: 1.6;
+}
+
+.preferred-provider-options-heading {
+    display: block;
+    margin-top: 0.85rem;
+}
+
+
+/* =========================================================
+   MARKETPLACE DYNAMIC CONTENT STATUS
+========================================================= */
+
+#request-options-status,
+#providers-status {
+    margin: 0.75rem 0;
+    line-height: 1.6;
+}
+
+#request-options-group[hidden],
+#preferred-providers-group[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   MARKETPLACE CONTACT AND PROVIDER RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 600px) {
+
+    #request-options-list,
+    #providers-list {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-verification {
+        padding: 0.85rem;
+    }
+
+    .contact-verification-form input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .preferred-provider-card {
+        padding: 1rem;
+    }
+
+}
+
+
+/* =========================================================
+   PROVIDER SERVICE REGISTRATION OPTIONS
+========================================================= */
+
+.provider-options-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.provider-option-item {
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    background: #f8fbfb;
+    border: 1px solid #d9e2e2;
+    border-radius: 8px;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.provider-option-item:hover {
+    border-color: #176b68;
+    background: #f0f8f7;
+}
+
+/* Keep each checkbox beside its service name. */
+
+.provider-option-item label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+/* Prevent global input styles from enlarging checkboxes. */
+
+.provider-option-item input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    display: inline-block;
+    flex: 0 0 18px;
+    width: 18px !important;
+    min-width: 18px;
+    max-width: 18px;
+    height: 18px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    accent-color: #176b68;
+    cursor: pointer;
+}
+
+/* Service option text. */
+
+.provider-option-item label span {
+    display: inline-block;
+    flex: 1;
+    min-width: 0;
+    color: #263b45;
+    font-weight: 600;
+}
+
+/* Search and status spacing. */
+
+#provider-options-search {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+#provider-options-status {
+    margin: 0.85rem 0;
+    line-height: 1.6;
+}
+
+/* Mobile responsiveness. */
+
+@media (max-width: 600px) {
+    .provider-options-list {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-option-item {
+        padding: 0.85rem;
+    }
+}
+
+
+/* =========================================================
+   PROVIDER SERVICE REGISTRATION PAGE
+========================================================= */
+
+/* Main registration section */
+
+.provider-registration-page {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.provider-registration-page .marketplace-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.provider-registration-page .marketplace-section > h1 {
+    margin-bottom: 0.75rem;
+    color: #263b45;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.25;
+}
+
+.provider-registration-page .marketplace-section > p {
+    max-width: 780px;
+    margin-bottom: 1.5rem;
+    color: #596b73;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   EXISTING ACCOUNT INFORMATION NOTICE
+========================================================= */
+
+.provider-registration-notice {
+    margin: 1.75rem 0 2rem;
+    padding: 1.4rem 1.6rem;
+    background: #f0f8f7;
+    border: 1px solid #b9d9d5;
+    border-left: 5px solid #176b68;
+    border-radius: 9px;
+}
+
+.provider-registration-notice h2 {
+    margin-bottom: 0.85rem;
+    color: #176b68;
+    font-size: 1.25rem;
+}
+
+.provider-registration-notice p {
+    margin-bottom: 0.75rem;
+    color: #40565e;
+    line-height: 1.7;
+}
+
+.provider-registration-notice p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   REGISTRATION FORM
+========================================================= */
+
+.provider-registration-page .marketplace-form {
+    padding: 1.75rem;
+    background: #ffffff;
+    border: 1px solid #e0e7e7;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.045);
+}
+
+.provider-registration-page .form-group {
+    margin-bottom: 1.6rem;
+}
+
+.provider-registration-page .form-group > label {
+    display: block;
+    margin-bottom: 0.65rem;
+    color: #263b45;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.provider-registration-page .form-group select,
+.provider-registration-page .form-group input:not([type="checkbox"]),
+.provider-registration-page .form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.85rem 1rem;
+    color: #263b45;
+    background: #ffffff;
+    border: 1px solid #cbd6d6;
+    border-radius: 7px;
+    font: inherit;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.provider-registration-page .form-group select {
+    min-height: 50px;
+    cursor: pointer;
+}
+
+.provider-registration-page .form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.provider-registration-page .form-group select:focus,
+.provider-registration-page .form-group input:focus,
+.provider-registration-page .form-group textarea:focus {
+    outline: 2px solid rgba(23, 107, 104, 0.2);
+    border-color: #176b68;
+}
+
+
+/* =========================================================
+   SPECIFIC SERVICES INTRODUCTION
+========================================================= */
+
+.provider-registration-page #provider-options-group > p {
+    margin: 0.5rem 0 1rem;
+    color: #596b73;
+    line-height: 1.7;
+}
+
+.provider-registration-page #provider-options-search {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #cbd6d6;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.provider-registration-page #provider-options-search:focus {
+    outline: 2px solid rgba(23, 107, 104, 0.2);
+    border-color: #176b68;
+}
+
+.provider-registration-page #provider-options-status {
+    margin: 1rem 0;
+    color: #596b73;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   REGISTRATION FORM ACTIONS
+========================================================= */
+
+.provider-registration-page .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #e0e7e7;
+}
+
+.provider-registration-page .form-actions .btn {
+    min-width: 145px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   REGISTRATION PAGE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .provider-registration-page {
+        padding-top: 1.5rem;
+    }
+
+    .provider-registration-page .marketplace-form {
+        padding: 1.25rem;
+    }
+
+    .provider-registration-notice {
+        padding: 1.15rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .provider-registration-page .marketplace-form {
+        padding: 1rem;
+    }
+
+    .provider-registration-page .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .provider-registration-page .form-actions .btn {
+        width: 100%;
+    }
+
+    .provider-registration-notice h2 {
+        font-size: 1.1rem;
+    }
+
+}
+
+
+/* =========================================================
+   MY SERVICES PAGE
+========================================================= */
+
+.my-services-page {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.my-services-page .marketplace-section {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Page heading */
+.my-services-page .marketplace-section > h1 {
+    margin-bottom: 0.75rem;
+    color: #263b45;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.25;
+}
+
+/* Introduction */
+.my-services-page .marketplace-section > p {
+    max-width: 850px;
+    margin-bottom: 1.75rem;
+    color: #596b73;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+/* Page navigation buttons */
+.my-services-page .marketplace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+}
+
+.my-services-page .marketplace-actions .btn {
+    min-width: 175px;
+    text-align: center;
+}
+
+/* Service list */
+.my-services-page .service-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* Individual service card */
+.my-services-page .service-card {
+    padding: 1.75rem;
+    background: #ffffff;
+    border: 1px solid #dfe7e7;
+    border-left: 5px solid #176b68;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.045);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.my-services-page .service-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Service name */
+.my-services-page .service-card h2 {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    color: #176b68;
+    font-size: 1.45rem;
+    line-height: 1.4;
+    border-bottom: 1px solid #e5ebeb;
+}
+
+/* Service information */
+.my-services-page .service-card > p {
+    margin-bottom: 1rem;
+    color: #40545c;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.my-services-page .service-card > p strong {
+    color: #263b45;
+}
+
+/* Status badges */
+.my-services-page .status-badge {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+}
+
+/* Approved */
+.my-services-page .status-approved {
+    color: #155c36;
+    background: #e1f4e8;
+    border: 1px solid #b8dfc5;
+}
+
+/* Pending */
+.my-services-page .status-pending {
+    color: #805600;
+    background: #fff4d6;
+    border: 1px solid #f0d995;
+}
+
+/* Rejected or suspended */
+.my-services-page .status-rejected,
+.my-services-page .status-suspended {
+    color: #9b2525;
+    background: #fde8e8;
+    border: 1px solid #efc1c1;
+}
+
+/* Empty state */
+.my-services-page .empty-state {
+    margin-top: 1.5rem;
+    padding: 2rem;
+    background: #f8fbfb;
+    border: 1px dashed #cbd8d8;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .my-services-page {
+        padding-top: 1.5rem;
+    }
+
+    .my-services-page .service-card {
+        padding: 1.25rem;
+    }
+
+    .my-services-page .marketplace-actions {
+        flex-direction: column;
+    }
+
+    .my-services-page .marketplace-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .my-services-page .service-card h2 {
+        font-size: 1.25rem;
+    }
+}
+
+
+/* =========================================================
+   REQUEST A SERVICE PAGE
+========================================================= */
+
+.request-service-page {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Main page sections */
+.request-service-page .marketplace-hero,
+.request-service-page .marketplace-section {
+    max-width: 1050px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Page introduction */
+.request-service-page .marketplace-hero {
+    margin-bottom: 2.5rem;
+    padding: 2rem;
+    background: #f0f8f7;
+    border: 1px solid #c9e1de;
+    border-radius: 12px;
+}
+
+.request-service-page .marketplace-hero h1 {
+    margin-bottom: 0.85rem;
+    color: #263b45;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    line-height: 1.25;
+}
+
+.request-service-page .marketplace-hero > p {
+    max-width: 850px;
+    margin-bottom: 1.5rem;
+    color: #52666e;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Navigation buttons */
+.request-service-page .marketplace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.request-service-page .marketplace-actions .btn {
+    min-width: 165px;
+    text-align: center;
+}
+
+/* Form section */
+.request-service-page .marketplace-section {
+    padding: 2rem;
+    background: #ffffff;
+    border: 1px solid #e0e7e7;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.045);
+}
+
+/* Form heading */
+.request-service-page .marketplace-section > h2 {
+    margin-bottom: 0.65rem;
+    color: #263b45;
+    font-size: 1.55rem;
+}
+
+.request-service-page .marketplace-section > p {
+    margin-bottom: 1.75rem;
+    color: #596b73;
+    line-height: 1.7;
+}
+
+/* Main form */
+.request-service-page .marketplace-form {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Individual form groups */
+.request-service-page .form-group {
+    margin-bottom: 1.8rem;
+}
+
+/* Labels */
+.request-service-page .form-group > label {
+    display: block;
+    margin-bottom: 0.65rem;
+    color: #263b45;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Required field indicator */
+.request-service-page .required {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+/* Text inputs, dropdowns and textareas */
+.request-service-page .form-group input:not([type="checkbox"]),
+.request-service-page .form-group select,
+.request-service-page .form-group textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 0.85rem 1rem;
+    color: #263b45;
+    background: #ffffff;
+    border: 1px solid #cbd6d6;
+    border-radius: 7px;
+    font: inherit;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.request-service-page .form-group select {
+    cursor: pointer;
+}
+
+.request-service-page .form-group textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+/* Focus states */
+.request-service-page .form-group input:focus,
+.request-service-page .form-group select:focus,
+.request-service-page .form-group textarea:focus {
+    outline: none;
+    border-color: #176b68;
+    box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.12);
+}
+
+/* Form help text */
+.request-service-page .form-group small {
+    display: block;
+    margin-top: 0.55rem;
+    color: #64747b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   SPECIFIC SERVICES NEEDED
+========================================================= */
+
+.request-service-page #request-options-group {
+    padding: 1.5rem;
+    background: #f8fbfb;
+    border: 1px solid #dce7e6;
+    border-radius: 10px;
+}
+
+.request-service-page #request-options-group h3 {
+    margin-bottom: 0.65rem;
+    color: #176b68;
+    font-size: 1.25rem;
+}
+
+.request-service-page #request-options-group > p {
+    margin-bottom: 1rem;
+    color: #596b73;
+    line-height: 1.6;
+}
+
+.request-service-page #request-options-search {
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+/* Dynamic service option cards */
+.request-service-page #request-options-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1rem 0;
+}
+
+.request-service-page .request-option-item {
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    background: #ffffff;
+    border: 1px solid #d9e2e2;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.request-service-page .request-option-item:hover {
+    background: #f0f8f7;
+    border-color: #176b68;
+}
+
+/* Checkbox and option text */
+.request-service-page .request-option-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    color: #263b45;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.request-service-page .request-option-checkbox input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    flex: 0 0 18px;
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: #176b68;
+    cursor: pointer;
+}
+
+/* =========================================================
+   PREFERRED SERVICE PROVIDERS
+========================================================= */
+
+.request-service-page #preferred-providers-group {
+    padding: 1.5rem;
+    background: #f8fbfb;
+    border: 1px solid #dce7e6;
+    border-radius: 10px;
+}
+
+.request-service-page #preferred-providers-group h3 {
+    margin-bottom: 0.65rem;
+    color: #176b68;
+    font-size: 1.25rem;
+}
+
+.request-service-page #preferred-providers-group > p {
+    margin-bottom: 1rem;
+    color: #596b73;
+    line-height: 1.6;
+}
+
+.request-service-page #providers-search {
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+/* Provider cards */
+.request-service-page #providers-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.request-service-page .preferred-provider-card {
+    min-width: 0;
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid #d9e2e2;
+    border-radius: 9px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.request-service-page .preferred-provider-card:hover {
+    border-color: #176b68;
+    box-shadow: 0 3px 12px rgba(23, 107, 104, 0.08);
+}
+
+/* Provider selection checkbox */
+.request-service-page .preferred-provider-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+    color: #263b45;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.request-service-page .preferred-provider-checkbox input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    flex: 0 0 18px;
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: #176b68;
+}
+
+/* Provider information */
+.request-service-page .preferred-provider-name {
+    margin-bottom: 0.65rem;
+    color: #176b68;
+    font-size: 1.1rem;
+}
+
+.request-service-page .preferred-provider-description,
+.request-service-page .preferred-provider-location,
+.request-service-page .preferred-provider-area,
+.request-service-page .preferred-provider-options {
+    margin-bottom: 0.7rem;
+    color: #52666e;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+/* Important notice */
+.request-service-page .form-notice {
+    margin-top: 1.25rem;
+    padding: 1rem 1.2rem;
+    background: #fff8e7;
+    border: 1px solid #eedba9;
+    border-left: 4px solid #d49a27;
+    border-radius: 7px;
+}
+
+.request-service-page .form-notice p {
+    margin: 0;
+    color: #66532d;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   BEFORE YOU SUBMIT
+========================================================= */
+
+.request-service-page .form-guidance,
+.request-service-page .submission-guidance {
+    margin: 1.75rem 0;
+    padding: 1.4rem 1.5rem;
+    background: #f0f8f7;
+    border: 1px solid #c9e1de;
+    border-radius: 9px;
+}
+
+.request-service-page .form-guidance h3,
+.request-service-page .submission-guidance h3 {
+    margin-bottom: 0.85rem;
+    color: #176b68;
+    font-size: 1.15rem;
+}
+
+.request-service-page .form-guidance ul,
+.request-service-page .submission-guidance ul {
+    margin: 0;
+    padding-left: 1.4rem;
+}
+
+.request-service-page .form-guidance li,
+.request-service-page .submission-guidance li {
+    margin-bottom: 0.6rem;
+    color: #40565e;
+    line-height: 1.6;
+}
+
+/* Form actions */
+.request-service-page .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #e0e7e7;
+}
+
+.request-service-page .form-actions .btn {
+    min-width: 175px;
+    text-align: center;
+}
+
+/* Hidden dynamic sections must remain hidden */
+.request-service-page [hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 768px) {
+    .request-service-page .marketplace-section {
+        padding: 1.5rem;
+    }
+
+    .request-service-page #request-options-list,
+    .request-service-page #providers-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .request-service-page {
+        padding-top: 1.25rem;
+    }
+
+    .request-service-page .marketplace-hero {
+        padding: 1.4rem;
+    }
+
+    .request-service-page .marketplace-section {
+        padding: 1.2rem;
+    }
+
+    .request-service-page .marketplace-actions,
+    .request-service-page .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .request-service-page .marketplace-actions .btn,
+    .request-service-page .form-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .request-service-page #request-options-group,
+    .request-service-page #preferred-providers-group {
+        padding: 1rem;
+    }
+}
+
+
+
+/* =========================================================
+   MY CONTACT METHODS PAGE
+========================================================= */
+
+.contact-methods-page {
+    width: min(100% - 2rem, 1100px);
+    margin: 2.5rem auto;
+    padding-bottom: 3rem;
+}
+
+.contact-methods-page > .marketplace-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* PAGE INTRODUCTION */
+
+.contact-methods-page h1 {
+    margin-bottom: 1rem;
+    color: #183b45;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.25;
+}
+
+.contact-methods-page > .marketplace-section > p {
+    max-width: 800px;
+    margin: 0 0 0.9rem;
+    color: #52636b;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+/* PAGE NAVIGATION */
+
+.contact-methods-page .marketplace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.contact-methods-page .marketplace-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.contact-methods-page .marketplace-actions .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 7px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.contact-methods-page .marketplace-actions .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* CONTACT CARD LIST */
+
+.contact-methods-page .service-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 1.5rem;
+}
+
+/* INDIVIDUAL CONTACT CARD */
+
+.contact-methods-page .service-card {
+    min-width: 0;
+    padding: 1.6rem;
+    background: #ffffff;
+    border: 1px solid #dce5e7;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(24, 59, 69, 0.07);
+    overflow-wrap: anywhere;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.contact-methods-page .service-card:hover {
+    border-color: #b8cece;
+    box-shadow: 0 7px 20px rgba(24, 59, 69, 0.11);
+}
+
+.contact-methods-page .service-card h2 {
+    margin: 0 0 1.2rem;
+    padding-bottom: 0.9rem;
+    color: #176b68;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    border-bottom: 1px solid #e5ebec;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-methods-page .service-card > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 1rem;
+    color: #43545c;
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+.contact-methods-page .service-card > p strong {
+    color: #263b45;
+}
+
+/* STATUS BADGES */
+
+.contact-methods-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 0.3rem 0.7rem;
+    border-radius: 30px;
+    background: #edf1f3;
+    color: #45545c;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    line-height: 1.4;
+}
+
+.contact-methods-page .status-badge.status-approved {
+    background: #e4f4e9;
+    color: #176b3a;
+}
+
+.contact-methods-page .status-badge.status-pending {
+    background: #fff2d9;
+    color: #805500;
+}
+
+/* VERIFICATION AREA */
+
+.contact-methods-page .contact-verification {
+    margin: 1.2rem 0;
+    padding: 1.1rem;
+    background: #f7fafb;
+    border: 1px solid #e1e9eb;
+    border-radius: 9px;
+}
+
+.contact-methods-page .contact-verification > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.9rem;
+    color: #43545c;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.contact-methods-page .contact-verification > p strong {
+    color: #263b45;
+}
+
+.contact-methods-page .contact-verification-date {
+    margin-top: 0.7rem !important;
+}
+
+/* VERIFICATION FORMS */
+
+.contact-methods-page .contact-verification-form {
+    width: 100%;
+    margin: 0.9rem 0;
+}
+
+.contact-methods-page .contact-verification-form .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    padding: 0.7rem 1.1rem;
+    border: 0;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.contact-methods-page .contact-verification-form .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* VERIFICATION EXPLANATION */
+
+.contact-methods-page .contact-verification-note {
+    margin: 0.6rem 0 1rem;
+    color: #52636b;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+/* MOBILE OTP INPUT */
+
+.contact-methods-page .contact-verification-form .form-group {
+    margin: 1rem 0;
+}
+
+.contact-methods-page .contact-verification-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #263b45;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.contact-methods-page .contact-verification-form input[type="text"] {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    min-height: 46px;
+    padding: 0.75rem 0.9rem;
+    background: #ffffff;
+    border: 1px solid #bdcbd0;
+    border-radius: 7px;
+    color: #263b45;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    box-sizing: border-box;
+}
+
+.contact-methods-page .contact-verification-form input[type="text"]:focus {
+    outline: 3px solid rgba(23, 107, 104, 0.15);
+    border-color: #176b68;
+}
+
+/* CONTACT MANAGEMENT BUTTONS */
+
+.contact-methods-page .service-card > .marketplace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 1.4rem 0 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid #e5ebec;
+}
+
+.contact-methods-page .service-card > .marketplace-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.contact-methods-page .service-card > .marketplace-actions .btn {
+    min-height: 40px;
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+}
+
+/* EMPTY STATE */
+
+.contact-methods-page .empty-state {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: #ffffff;
+    border: 1px dashed #bdcbd0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-methods-page .empty-state h2 {
+    margin-bottom: 0.8rem;
+    color: #183b45;
+}
+
+.contact-methods-page .empty-state p {
+    max-width: 650px;
+    margin: 0 auto 1.3rem;
+    color: #52636b;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 760px) {
+    .contact-methods-page .service-list {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-methods-page .service-card {
+        padding: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-methods-page {
+        width: min(100% - 1.2rem, 1100px);
+        margin-top: 1.5rem;
+    }
+
+    .contact-methods-page .marketplace-actions {
+        align-items: stretch;
+    }
+
+    .contact-methods-page .marketplace-actions > a,
+    .contact-methods-page .marketplace-actions > form {
+        width: 100%;
+    }
+
+    .contact-methods-page .marketplace-actions > form .btn,
+    .contact-methods-page .marketplace-actions > a .btn {
+        width: 100%;
+    }
+
+    .contact-methods-page .service-card {
+        padding: 1.1rem;
+    }
+
+    .contact-methods-page .contact-verification {
+        padding: 0.9rem;
+    }
+
+    .contact-methods-page .contact-verification-form .btn {
+        width: 100%;
+    }
+
+    .contact-methods-page .contact-verification-form input[type="text"] {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   ADD / EDIT CONTACT METHOD PAGE
+========================================================= */
+
+.contact-method-form-page {
+    width: min(100% - 2rem, 850px);
+    margin: 2.5rem auto;
+    padding-bottom: 3rem;
+}
+
+.contact-method-form-page > .marketplace-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.contact-method-form-page h1 {
+    margin-bottom: 0.75rem;
+    color: #183b46;
+    text-align: center;
+}
+
+.contact-method-form-page > .marketplace-section > p {
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    color: #52636b;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.contact-method-form-card {
+    margin: 1.5rem 0;
+    padding: 1.75rem;
+    background: #fff;
+    border: 1px solid #dce5e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(20, 50, 55, 0.07);
+}
+
+.contact-method-form-card h2 {
+    margin: 0 0 0.65rem;
+    color: #176b68;
+}
+
+.contact-method-form-card > p {
+    margin-bottom: 1.5rem;
+    color: #52636b;
+    line-height: 1.6;
+}
+
+.contact-method-form-page .form-group {
+    margin-bottom: 1.35rem;
+}
+
+.contact-method-form-page .form-group > label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #263b45;
+    font-weight: 700;
+}
+
+.contact-method-form-page input[type="email"],
+.contact-method-form-page input[type="tel"] {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #bdcccc;
+    border-radius: 7px;
+    background: #fff;
+    color: #263b45;
+    font: inherit;
+}
+
+.contact-method-form-page input:focus {
+    outline: 3px solid rgba(23, 107, 104, 0.15);
+    border-color: #176b68;
+}
+
+.contact-method-form-page .contact-primary-option {
+    display: flex !important;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+}
+
+.contact-method-form-page .contact-primary-option input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #176b68;
+}
+
+.contact-method-form-page .form-group small {
+    display: block;
+    margin-top: 0.55rem;
+    color: #60727a;
+    line-height: 1.5;
+}
+
+.contact-method-form-page .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.contact-method-form-page .contact-method-page-actions {
+    justify-content: center;
+}
+
+.contact-method-form-page .contact-primary-notice {
+    padding: 0.85rem 1rem;
+    border-left: 4px solid #176b68;
+    border-radius: 5px;
+    background: #eff8f6;
+    color: #245b56;
+}
+
+@media (max-width: 600px) {
+
+    .contact-method-form-page {
+        width: min(100% - 1.25rem, 850px);
+        margin: 1.5rem auto;
+    }
+
+    .contact-method-form-card {
+        padding: 1.15rem;
+    }
+
+    .contact-method-form-page .form-actions {
+        flex-direction: column;
+    }
+
+    .contact-method-form-page .form-actions .btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+}

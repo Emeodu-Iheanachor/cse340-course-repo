@@ -224,7 +224,7 @@ WHERE is_primary = TRUE;
 CREATE TABLE IF NOT EXISTS notification_preferences (
     preference_id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL,
-    notification_type VARCHAR(40) NOT NULL DEFAULT 'service_alerts',
+    notification_type VARCHAR(40) NOT NULL,
     channel VARCHAR(20) NOT NULL,
     is_enabled BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -1124,6 +1124,103 @@ BEGIN
         'SUCCESS: All four marketplace keyword and provider-selection tables exist.';
 END $$;
 
+
+
+COMMIT;
+
+
+
+
+--MOBILE OTP--
+
+BEGIN;
+
+-- ============================================================
+-- 1. CREATE MOBILE VERIFICATION OTP TABLE
+-- ============================================================
+
+CREATE TABLE mobile_verification_otps (
+    otp_id BIGSERIAL PRIMARY KEY,
+
+    contact_method_id INTEGER NOT NULL,
+
+    otp_hash VARCHAR(64) NOT NULL,
+
+    expires_at TIMESTAMPTZ NOT NULL,
+
+    attempts INTEGER NOT NULL DEFAULT 0,
+
+    max_attempts INTEGER NOT NULL DEFAULT 5,
+
+    last_sent_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    consumed_at TIMESTAMPTZ,
+
+    revoked_at TIMESTAMPTZ,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_mobile_otp_contact_method
+        FOREIGN KEY (contact_method_id)
+        REFERENCES user_contact_methods(contact_method_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT chk_mobile_otp_hash
+        CHECK (otp_hash ~ '^[a-fA-F0-9]{64}$'),
+
+    CONSTRAINT chk_mobile_otp_attempts
+        CHECK (attempts >= 0),
+
+    CONSTRAINT chk_mobile_otp_max_attempts
+        CHECK (max_attempts BETWEEN 1 AND 10),
+
+    CONSTRAINT chk_mobile_otp_expiration
+        CHECK (expires_at > created_at),
+
+    CONSTRAINT chk_mobile_otp_state
+        CHECK (
+            NOT (
+                consumed_at IS NOT NULL
+                AND revoked_at IS NOT NULL
+            )
+        ),
+
+    CONSTRAINT chk_mobile_otp_consumption
+        CHECK (
+            consumed_at IS NULL
+            OR consumed_at >= created_at
+        ),
+
+    CONSTRAINT chk_mobile_otp_revocation
+        CHECK (
+            revoked_at IS NULL
+            OR revoked_at >= created_at
+        )
+);
+
+
+-- ============================================================
+-- 2. CREATE INDEXES
+-- ============================================================
+
+CREATE INDEX idx_mobile_otp_contact_method
+    ON mobile_verification_otps(contact_method_id);
+
+CREATE INDEX idx_mobile_otp_expiration
+    ON mobile_verification_otps(expires_at);
+
+CREATE INDEX idx_mobile_otp_created_at
+    ON mobile_verification_otps(contact_method_id, created_at DESC);
+
+
+-- ============================================================
+-- 3. ALLOW ONLY ONE ACTIVE OTP PER CONTACT METHOD
+-- ============================================================
+
+CREATE UNIQUE INDEX idx_one_active_mobile_otp_per_contact
+    ON mobile_verification_otps(contact_method_id)
+    WHERE consumed_at IS NULL
+      AND revoked_at IS NULL;
 
 
 COMMIT;
